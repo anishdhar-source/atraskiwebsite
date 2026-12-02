@@ -44,8 +44,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .muted{color:var(--muted)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* preloader */
 .loader{position:fixed;inset:0;z-index:400;background:var(--bg);display:grid;place-items:center;transition:clip-path .9s var(--ease);clip-path:inset(0 0 0 0);animation:loaderFailsafe 0s 3.5s forwards}
@@ -59,8 +57,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;op
 @keyframes loaderFailsafe{to{visibility:hidden}}
 
 /* cursor */
-.cursor{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:500;transition:width .3s var(--ease),height .3s var(--ease),background .3s;mix-blend-mode:difference}
-.cursor.big{width:86px;height:86px;background:#fff}
+.cursor{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:500;transition:width .3s var(--ease),height .3s var(--ease),background .3s}
+.cursor.big{width:86px;height:86px;background:rgba(255,255,255,.92)}
 .cursor span{position:absolute;inset:0;display:grid;place-items:center;font:700 11px var(--body);color:#000;opacity:0;letter-spacing:.1em}
 .cursor.big span{opacity:1}
 @media (hover:none){.cursor{display:none}}
@@ -160,9 +158,9 @@ section{padding:clamp(80px,11vw,150px) 0}
 @media (max-width:860px){.swipe-hint{display:block}.verts{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}.verts::-webkit-scrollbar{display:none}.vert,.vert.act{flex:0 0 84%;height:440px;scroll-snap-align:center}.vert .more{max-height:260px;opacity:1}.vert img{filter:brightness(.55)}.vert h3,.vert:not(.act) h3{font-size:28px;writing-mode:horizontal-tb;transform:none;white-space:normal}}
 
 /* brands */
-.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:1200px}
-.brand{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:var(--bg2);transition:transform .45s var(--ease),border-color .4s,box-shadow .4s;transform-style:preserve-3d}
-.brand:hover{border-color:var(--c);box-shadow:0 30px 60px -28px var(--c)}
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.brand{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:var(--bg2);transition:transform .45s var(--ease),border-color .4s,box-shadow .4s}
+.brand:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 30px 60px -28px var(--c)}
 .brand-logo{background:#fff;aspect-ratio:16/10;display:grid;place-items:center;padding:22px;position:relative;overflow:hidden}
 .brand-logo img{max-height:100%;max-width:80%;object-fit:contain;transition:transform .6s var(--spring)}
 .brand:hover .brand-logo img{transform:scale(1.1)}
@@ -204,11 +202,11 @@ section{padding:clamp(80px,11vw,150px) 0}
 .clients:hover .track{animation-play-state:paused}
 
 /* gallery */
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media (max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gallery button{border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;aspect-ratio:4/5;background:var(--bg2);display:block;width:100%}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.gallery button:hover img{transform:scale(1.07)}
+.gallery{columns:4 220px;column-gap:14px}
+@media (max-width:900px){.gallery{columns:2;column-gap:10px}}
+.gallery button{break-inside:avoid;margin:0 0 14px;border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--bg2);display:block;width:100%}
+.gallery img{width:100%;height:auto;display:block;transition:transform .8s var(--ease)}
+.gallery button:hover img{transform:scale(1.04)}
 .gallery .cap{position:absolute;left:12px;bottom:12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(11,11,13,.78);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.35s var(--ease)}
 .gallery button:hover .cap{opacity:1;transform:none}
 
@@ -248,9 +246,8 @@ section{padding:clamp(80px,11vw,150px) 0}
 .more-link{color:var(--accent2);font-weight:700;white-space:nowrap;border-bottom:1px solid currentColor}
 .more-link:hover{color:var(--accent)}
 
-.gallery.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
-.gallery.wide button{aspect-ratio:16/9}
-@media (max-width:900px){.gallery.wide{grid-template-columns:1fr}}
+.gallery.wide{columns:3 320px}
+@media (max-width:900px){.gallery.wide{columns:1}}
 
 /* vision */
 .vision{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
@@ -260,9 +257,9 @@ section{padding:clamp(80px,11vw,150px) 0}
 .w.lit{opacity:1}
 .w.hl{color:var(--accent2)}
 @media (max-width:860px){.vision{grid-template-columns:1fr}}
-.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:64px;perspective:1000px}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:64px}
 .value{border:1px solid var(--line);border-radius:var(--r);padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,border-color .35s,transform .45s var(--ease);background:var(--bg2)}
-.value:hover{background:var(--accent);border-color:var(--accent)}
+.value:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-6px)}
 .value .n{font:800 13px var(--body);letter-spacing:.14em;color:var(--accent);transition:color .35s}
 .value:hover .n,.value:hover p{color:#fff}
 .value h3{font-size:clamp(24px,2.1vw,32px);margin-top:auto}
@@ -520,19 +517,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       <p>Brands from the Atraski portfolio. Each one runs on its own and has its own website — take a look.</p>
     </div>
     <div class="brands">
-      <a class="brand rv tilt" style="--c:var(--c1)" href="https://atbuzz.in/" target="_blank" rel="noopener">
+      <a class="brand rv" style="--c:var(--c1)" href="https://atbuzz.in/" target="_blank" rel="noopener">
         <div class="brand-logo"><img src="assets/brand-atbuzz.png" alt="AT BUZZ logo" loading="lazy"></div>
         <div class="brand-body"><span class="brand-kind">Marketing</span><h3>AT BUZZ</h3><p>360° marketing — social, content, performance and influencer campaigns.</p><span class="brand-link">atbuzz.in <span class="ext">↗</span></span></div>
       </a>
-      <a class="brand rv tilt" style="--c:var(--c3);transition-delay:.06s" href="https://atraskievents.in/" target="_blank" rel="noopener">
+      <a class="brand rv" style="--c:var(--c3);transition-delay:.06s" href="https://atraskievents.in/" target="_blank" rel="noopener">
         <div class="brand-logo"><img src="assets/brand-events.png" alt="ATRASKI EVENTS logo" loading="lazy"></div>
         <div class="brand-body"><span class="brand-kind">Events</span><h3>ATRASKI EVENTS</h3><p>Experiential events — from sketches to 3D design to final fabrication.</p><span class="brand-link">atraskievents.in <span class="ext">↗</span></span></div>
       </a>
-      <a class="brand rv tilt" style="--c:var(--c2);transition-delay:.12s" href="https://atraskifashion.in/" target="_blank" rel="noopener">
+      <a class="brand rv" style="--c:var(--c2);transition-delay:.12s" href="https://atraskifashion.in/" target="_blank" rel="noopener">
         <div class="brand-logo"><img src="assets/brand-fashion.png" alt="ATRASKI FASHION logo" loading="lazy"></div>
         <div class="brand-body"><span class="brand-kind">Fashion</span><h3>ATRASKI FASHION</h3><p>Fashion production and talent — styling, shoots and complete brand management.</p><span class="brand-link">atraskifashion.in <span class="ext">↗</span></span></div>
       </a>
-      <a class="brand rv tilt" style="--c:var(--c4);transition-delay:.18s" href="#pillars" data-pillar="1">
+      <a class="brand rv" style="--c:var(--c4);transition-delay:.18s" href="#pillars" data-pillar="1">
         <div class="brand-logo"><span class="wordmark">ATRASKI<br>STUDIOS</span></div>
         <div class="brand-body"><span class="brand-kind">Content &amp; production</span><h3>ATRASKI STUDIOS</h3><p>A high-end content house for photography, films and production, built for every platform.</p><span class="brand-link">Explore Studios <span class="ext">↗</span></span></div>
       </a>
@@ -567,42 +564,44 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
     </div>
     <div class="filters worktabs rv" id="filters" role="tablist" aria-label="Portfolio"><button class="on" data-f="studios">Atraski Studios</button><button data-f="fashion">Atraski Fashion</button><button data-f="events">Atraski Events</button><button data-f="buzz">AT BUZZ · Social</button></div>
     <div class="gallery" id="gallery">
-      <button class="rv" data-cat="studios"><img src="assets/work-1.jpg" alt="Spirits campaign — Happy Hour" loading="lazy"><span class="cap">F&amp;B · Campaign</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/work-4.jpg" alt="Sneaker product shoot" loading="lazy"><span class="cap">Footwear · Product</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/work-3.jpg" alt="Skincare campaign" loading="lazy"><span class="cap">Beauty · Campaign</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/work-2.jpg" alt="Dessert product creative" loading="lazy"><span class="cap">FMCG · Social</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/work-5.jpg" alt="Footwear lifestyle shoot" loading="lazy"><span class="cap">Fashion · Lifestyle</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/work-8.jpg" alt="Finance social creative" loading="lazy"><span class="cap">Finance · Social</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/work-6.jpg" alt="Beauty campaign" loading="lazy"><span class="cap">Beauty · Campaign</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/work-7.jpg" alt="Body care campaign" loading="lazy"><span class="cap">Beauty · Product</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/lots-blue-legacy-noir.jpg" alt="Lord of the Senses, Blue Legacy hero shot" loading="lazy"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/lots-her-secret-arch.jpg" alt="Lord of the Senses, Her Secret hero shot" loading="lazy"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/lots-blue-legacy-light.jpg" alt="Lord of the Senses, Blue Legacy in window light" loading="lazy"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/lots-her-secret-light.jpg" alt="Lord of the Senses, Her Secret in window light" loading="lazy"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-01.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-02.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-03.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-04.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-05.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-06.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-07.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-08.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-09.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-10.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-11.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-12.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-01.jpg" alt="Abhinandan award ceremony stage" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-02.jpg" alt="MACO 50 years gala stage" loading="lazy"><span class="cap">Events · Anniversary gala</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-03.jpg" alt="Award ceremony stage with red LED wall" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-04.jpg" alt="Indiabulls Pharmaceuticals live concert stage" loading="lazy"><span class="cap">Events · Live concert</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-05.jpg" alt="Meta Creator Day Kolkata stage" loading="lazy"><span class="cap">Events · Brand experience</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-06.jpg" alt="Award ceremony stage partnered by Watcho" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-07.jpg" alt="ICBI chapter award night" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-08.jpg" alt="CWBTA Trade Excellence Award 2021 stage" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-09.jpg" alt="Panchayat Aaj Tak conference stage" loading="lazy"><span class="cap">Events · Conference</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-10.jpg" alt="Tata Metaliks 25 years stage" loading="lazy"><span class="cap">Events · Anniversary</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-11.jpg" alt="ICICI Prudential Bandhan 2022 conference" loading="lazy"><span class="cap">Events · Conference</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-12.jpg" alt="Castrol Make Tomorrow Bigger conference" loading="lazy"><span class="cap">Events · Conference</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/studio-happy-hour.jpg" width="576" height="720" alt="Happy Hour spirits campaign" loading="lazy" decoding="async"><span class="cap">F&amp;B · Campaign</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/lots-blue-legacy-noir.jpg" width="1100" height="1100" alt="Lord of the Senses, Blue Legacy hero shot" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/studio-footwear.jpg" width="576" height="720" alt="Footwear campaign shoot" loading="lazy" decoding="async"><span class="cap">Footwear · Campaign</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/lots-her-secret-arch.jpg" width="1100" height="1100" alt="Lord of the Senses, Her Secret hero shot" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/studio-bath-alchemy.jpg" width="720" height="720" alt="Bath Alchemy body wash creative" loading="lazy" decoding="async"><span class="cap">Beauty · Product</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/lots-blue-legacy-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Blue Legacy in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/studio-editorial.jpg" width="834" height="1254" alt="Black and white editorial portrait" loading="lazy" decoding="async"><span class="cap">Editorial · Portrait</span></button>
+      <button class="rv" data-cat="studios"><img src="assets/lots-her-secret-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Her Secret in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-01.jpg" width="912" height="1140" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-02.jpg" width="1023" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-03.jpg" width="911" height="1133" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-04.jpg" width="834" height="1251" alt="Atraski Fashion shoot, menswear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Menswear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-05.jpg" width="710" height="720" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-06.jpg" width="719" height="716" alt="Atraski Fashion shoot, co-ords" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Co-ords</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-07.jpg" width="911" height="1145" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-08.jpg" width="911" height="1123" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-09.jpg" width="932" height="607" alt="Atraski Fashion shoot, occasionwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Occasionwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-10.jpg" width="1028" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-11.jpg" width="593" height="720" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-12.jpg" width="834" height="1251" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-13.jpg" width="911" height="1137" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-14.jpg" width="581" height="719" alt="Atraski Fashion shoot, resortwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Resortwear</span></button>
+      <button class="rv off" data-cat="fashion"><img src="assets/fashion-15.jpg" width="720" height="716" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-01.jpg" width="1360" height="756" alt="Meta Creator Day Kolkata stage" loading="lazy" decoding="async"><span class="cap">Events · Brand experience</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-02.jpg" width="1274" height="833" alt="MACO 50 years gala stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary gala</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-03.jpg" width="1276" height="829" alt="Lexus ES and RX launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-04.jpg" width="1276" height="808" alt="Magnum activation during Durga Puja" loading="lazy" decoding="async"><span class="cap">Events · Brand activation</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-05.jpg" width="1266" height="833" alt="Abhinandan award ceremony" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-06.jpg" width="1459" height="664" alt="Tata Metaliks 25 years stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-07.jpg" width="1246" height="834" alt="Yamaha R15 launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-08.jpg" width="1263" height="833" alt="Servo and IndianOil exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-09.jpg" width="1270" height="833" alt="Indiabulls Pharmaceuticals live concert" loading="lazy" decoding="async"><span class="cap">Events · Live concert</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-10.jpg" width="1204" height="859" alt="ICICI Prudential Bandhan 2022 conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-11.jpg" width="1276" height="827" alt="Apollo launch stage" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-12.jpg" width="1274" height="834" alt="GSK exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-13.jpg" width="1459" height="582" alt="CWBTA Trade Excellence Award 2021" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-14.jpg" width="1458" height="667" alt="Castrol Make Tomorrow Bigger conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-15.jpg" width="1458" height="665" alt="Dalmia OCL live show" loading="lazy" decoding="async"><span class="cap">Events · Live show</span></button>
     </div>
     <div id="buzzPanel" hidden>
     <div class="cases-head rv"><h3>Brands we grow <em class="s">on social.</em></h3><p>Social media work by AT BUZZ, from content calendars to full Instagram identities. Tap a case to see it larger.</p></div>
@@ -624,10 +623,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       <div class="rv"><p class="label">PURPOSE</p><p class="big lightup">To operate as a horizontally integrated group delivering consistent, measurable brand growth across markets, cities and platforms.</p></div>
     </div>
     <div class="values">
-      <div class="value rv tilt"><span class="n">01</span><h3>Process</h3><p>over personality</p></div>
-      <div class="value rv tilt" style="transition-delay:.08s"><span class="n">02</span><h3>Accountability</h3><p>through ownership</p></div>
-      <div class="value rv tilt" style="transition-delay:.16s"><span class="n">03</span><h3>Consistency</h3><p>at scale</p></div>
-      <div class="value rv tilt" style="transition-delay:.24s"><span class="n">04</span><h3>Growth</h3><p>driven by systems, not chaos</p></div>
+      <div class="value rv"><span class="n">01</span><h3>Process</h3><p>over personality</p></div>
+      <div class="value rv" style="transition-delay:.08s"><span class="n">02</span><h3>Accountability</h3><p>through ownership</p></div>
+      <div class="value rv" style="transition-delay:.16s"><span class="n">03</span><h3>Consistency</h3><p>at scale</p></div>
+      <div class="value rv" style="transition-delay:.24s"><span class="n">04</span><h3>Growth</h3><p>driven by systems, not chaos</p></div>
     </div>
   </div>
 </section>
