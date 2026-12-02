@@ -160,7 +160,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 @media (max-width:860px){.swipe-hint{display:block}.verts{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}.verts::-webkit-scrollbar{display:none}.vert,.vert.act{flex:0 0 84%;height:440px;scroll-snap-align:center}.vert .more{max-height:260px;opacity:1}.vert img{filter:brightness(.55)}.vert h3,.vert:not(.act) h3{font-size:28px;writing-mode:horizontal-tb;transform:none;white-space:normal}}
 
 /* brands */
-.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:1200px}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;perspective:1200px}
 .brand{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:var(--bg2);transition:transform .45s var(--ease),border-color .4s,box-shadow .4s;transform-style:preserve-3d}
 .brand:hover{border-color:var(--c);box-shadow:0 30px 60px -28px var(--c)}
 .brand-logo{background:#fff;aspect-ratio:16/10;display:grid;place-items:center;padding:22px;position:relative;overflow:hidden}
@@ -173,7 +173,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 .brand-link{margin-top:10px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
 .ext{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);transition:background .3s,transform .4s var(--spring),border-color .3s}
 .brand:hover .ext{background:var(--c);border-color:var(--c);color:#0b0b0d;transform:rotate(45deg) scale(1.1)}
-@media (max-width:1100px){.brands{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.brands{grid-template-columns:1fr}}
 @media (max-width:560px){.brands{grid-template-columns:1fr}}
 
 /* stats */
@@ -517,10 +517,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
         <div class="brand-logo"><img src="assets/brand-fashion.png" alt="ATRASKI FASHION logo" loading="lazy"></div>
         <div class="brand-body"><span class="brand-kind">Fashion</span><h3>ATRASKI FASHION</h3><p>Fashion production and talent — styling, shoots and complete brand management.</p><span class="brand-link">atraskifashion.in <span class="ext">↗</span></span></div>
       </a>
-      <a class="brand rv tilt" style="--c:var(--c4);transition-delay:.18s" href="https://atstay.in/" target="_blank" rel="noopener">
-        <div class="brand-logo"><img src="assets/brand-atstay.png" alt="AT STAY logo" loading="lazy"></div>
-        <div class="brand-body"><span class="brand-kind">Hospitality</span><h3>AT STAY</h3><p>Boutique stays — from the buzz of the city to the calm of the hills.</p><span class="brand-link">atstay.in <span class="ext">↗</span></span></div>
-      </a>
     </div>
   </div>
 </section>
@@ -690,7 +686,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       <div><a href="#top" class="logo"><img src="assets/logo-atraski.png" alt="Atraski — Inspiring India"></a>
         <p>Atraski is an integrated creative and marketing services group serving brands across growth, content, technology and experiential execution — through AT BUZZ, Studios, Live and ATT.</p></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:communications@atraski.com">communications@atraski.com</a></li><li><a href="mailto:business@atraski.com">business@atraski.com</a></li></ul></div>
-      <div><h4>Our brands</h4><ul><li><a href="https://atbuzz.in/" target="_blank" rel="noopener">AT BUZZ ↗</a></li><li><a href="https://atraskievents.in/" target="_blank" rel="noopener">ATRASKI EVENTS ↗</a></li><li><a href="https://atraskifashion.in/" target="_blank" rel="noopener">ATRASKI FASHION ↗</a></li><li><a href="https://atstay.in/" target="_blank" rel="noopener">AT STAY ↗</a></li></ul></div>
+      <div><h4>Our brands</h4><ul><li><a href="https://atbuzz.in/" target="_blank" rel="noopener">AT BUZZ ↗</a></li><li><a href="https://atraskievents.in/" target="_blank" rel="noopener">ATRASKI EVENTS ↗</a></li><li><a href="https://atraskifashion.in/" target="_blank" rel="noopener">ATRASKI FASHION ↗</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/atraskiinspiringindia/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/atraskiofficial/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Atraski/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="giant rv"><img src="assets/logo-atraski.png" alt="" loading="lazy"></div>
