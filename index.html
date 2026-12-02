@@ -248,6 +248,10 @@ section{padding:clamp(80px,11vw,150px) 0}
 .more-link{color:var(--accent2);font-weight:700;white-space:nowrap;border-bottom:1px solid currentColor}
 .more-link:hover{color:var(--accent)}
 
+.gallery.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery.wide button{aspect-ratio:16/9}
+@media (max-width:900px){.gallery.wide{grid-template-columns:1fr}}
+
 /* vision */
 .vision{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
 .vision .label{font:800 12px var(--body);letter-spacing:.2em;color:var(--accent);margin-bottom:14px}
@@ -561,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       <div><span class="sec-num">03 — WORK</span><h2>Work across <em class="s">the group.</em></h2></div>
       <p><span id="workIntro">Atraski Studios: product, campaign and fragrance shoots, styled and produced in-house.</span> <a id="workMore" class="more-link" href="#pillars" data-wp="1">Explore Studios →</a></p>
     </div>
-    <div class="filters worktabs rv" id="filters" role="tablist" aria-label="Portfolio"><button class="on" data-f="studios">Atraski Studios</button><button data-f="fashion">Atraski Fashion</button><button data-f="buzz">AT BUZZ · Social</button></div>
+    <div class="filters worktabs rv" id="filters" role="tablist" aria-label="Portfolio"><button class="on" data-f="studios">Atraski Studios</button><button data-f="fashion">Atraski Fashion</button><button data-f="events">Atraski Events</button><button data-f="buzz">AT BUZZ · Social</button></div>
     <div class="gallery" id="gallery">
       <button class="rv" data-cat="studios"><img src="assets/work-1.jpg" alt="Spirits campaign — Happy Hour" loading="lazy"><span class="cap">F&amp;B · Campaign</span></button>
       <button class="rv" data-cat="studios"><img src="assets/work-4.jpg" alt="Sneaker product shoot" loading="lazy"><span class="cap">Footwear · Product</span></button>
@@ -587,6 +591,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       <button class="rv off" data-cat="fashion"><img src="assets/fashion-10.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
       <button class="rv off" data-cat="fashion"><img src="assets/fashion-11.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
       <button class="rv off" data-cat="fashion"><img src="assets/fashion-12.jpg" alt="Atraski Fashion shoot" loading="lazy"><span class="cap">Atraski Fashion · Shoot</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-01.jpg" alt="Abhinandan award ceremony stage" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-02.jpg" alt="MACO 50 years gala stage" loading="lazy"><span class="cap">Events · Anniversary gala</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-03.jpg" alt="Award ceremony stage with red LED wall" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-04.jpg" alt="Indiabulls Pharmaceuticals live concert stage" loading="lazy"><span class="cap">Events · Live concert</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-05.jpg" alt="Meta Creator Day Kolkata stage" loading="lazy"><span class="cap">Events · Brand experience</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-06.jpg" alt="Award ceremony stage partnered by Watcho" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-07.jpg" alt="ICBI chapter award night" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-08.jpg" alt="CWBTA Trade Excellence Award 2021 stage" loading="lazy"><span class="cap">Events · Award ceremony</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-09.jpg" alt="Panchayat Aaj Tak conference stage" loading="lazy"><span class="cap">Events · Conference</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-10.jpg" alt="Tata Metaliks 25 years stage" loading="lazy"><span class="cap">Events · Anniversary</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-11.jpg" alt="ICICI Prudential Bandhan 2022 conference" loading="lazy"><span class="cap">Events · Conference</span></button>
+      <button class="rv off" data-cat="events"><img src="assets/event-12.jpg" alt="Castrol Make Tomorrow Bigger conference" loading="lazy"><span class="cap">Events · Conference</span></button>
     </div>
     <div id="buzzPanel" hidden>
     <div class="cases-head rv"><h3>Brands we grow <em class="s">on social.</em></h3><p>Social media work by AT BUZZ, from content calendars to full Instagram identities. Tap a case to see it larger.</p></div>
@@ -937,13 +953,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   const T={
     studios:{t:'Atraski Studios: product, campaign and fragrance shoots, styled and produced in-house.',l:'Explore Studios →',h:'#pillars',p:'1'},
     fashion:{t:'Atraski Fashion: model sourcing, grooming and production for fashion labels, with presence in 22 cities.',l:'atraskifashion.in ↗',h:'https://atraskifashion.in/'},
+    events:{t:'Atraski Events: award ceremonies, conferences, anniversaries and live shows, from concept and 3D design to fabrication.',l:'atraskievents.in ↗',h:'https://atraskievents.in/'},
     buzz:{t:'AT BUZZ: social media work, from content calendars to full Instagram identities.',l:'atbuzz.in ↗',h:'https://atbuzz.in/'}
   };
   fb.forEach(f=>{const n=f.dataset.f==='buzz'?cb.length:gb.filter(b=>b.dataset.cat===f.dataset.f).length;f.insertAdjacentHTML('beforeend',`<sup>${n}</sup>`);
     f.onclick=()=>{const k=f.dataset.f,d=T[k];fb.forEach(x=>x.classList.toggle('on',x===f));
       wi.textContent=d.t;wm.textContent=d.l;wm.href=d.h;
       if(d.p){wm.dataset.wp=d.p;wm.removeAttribute('target')}else{delete wm.dataset.wp;wm.target='_blank';wm.rel='noopener'}
-      gal.hidden=k==='buzz';buzz.hidden=k!=='buzz';
+      gal.hidden=k==='buzz';gal.classList.toggle('wide',k==='events');buzz.hidden=k!=='buzz';
       gb.forEach(b=>{const on=b.dataset.cat===k;b.classList.toggle('off',!on);if(on){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}});
       (k==='buzz'?cb:gb.filter(b=>!b.classList.contains('off'))).forEach(el=>el.classList.add('in'))}});
   wm.addEventListener('click',e=>{if(wm.dataset.wp){e.preventDefault();openP(+wm.dataset.wp)}});
