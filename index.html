@@ -208,16 +208,21 @@ section{padding:clamp(80px,11vw,150px) 0}
 .clients:hover .track{animation-play-state:paused}
 
 /* gallery */
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;grid-auto-rows:340px;gap:14px}
-@media (max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-.gallery.land{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:900px){.gallery.land{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gallery .s2{grid-column:span 2}.gallery .s3{grid-column:span 3}.gallery .big{grid-column:span 2;grid-row:span 2}
-.gallery button{margin:0;height:100%;border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--bg2);display:block;width:100%}
+.gallery{--rh:clamp(300px,34vw,440px);display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.gallery::-webkit-scrollbar{display:none}
+.gallery.land{--rh:clamp(240px,27vw,360px)}
+@media (max-width:700px){.gallery{--rh:340px;gap:10px;-webkit-mask-image:none;mask-image:none}.gallery.land{--rh:220px}}
+.gallery button{flex:none;height:var(--rh);aspect-ratio:var(--ar,.8);scroll-snap-align:start;margin:0;border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--bg2);display:block}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
 .gallery button:hover img{transform:scale(1.04)}
-.gallery .cap{position:absolute;left:12px;bottom:12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(11,11,13,.78);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.35s var(--ease)}
-.gallery button:hover .cap{opacity:1;transform:none}
+.gallery .cap{position:absolute;left:12px;bottom:12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(11,11,13,.72);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px}
+.rail-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.rail-nav .hint{font-size:13px;opacity:.55}
+.rail-nav div{display:flex;gap:8px}
+.rail-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.rail-nav button:hover{background:var(--ink);color:var(--bg)}
+.rail-nav button:disabled{opacity:.3;pointer-events:none}
+.rail-nav[hidden]{display:none}
 
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .filters button{background:none;border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:999px;font:600 14px var(--body);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .35s var(--spring)}
@@ -571,56 +576,57 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
     </div>
     <div class="filters worktabs rv" id="filters" role="tablist" aria-label="Portfolio"><button class="on" data-f="studios">Atraski Studios</button><button data-f="fashion">Atraski Fashion</button><button data-f="events">Atraski Events</button><button data-f="buzz">AT BUZZ · Social</button></div>
     <div class="gallery" id="gallery">
-      <button class="rv" data-cat="studios"><img src="assets/shoot-florencia.jpg" width="1000" height="1504" alt="Florencia body scrub shoot with model" loading="lazy" decoding="async"><span class="cap">Florencia · Beauty</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-oh-my-tadka.jpg" width="1000" height="667" alt="Oh My Tadka chutney flat lay" loading="lazy" decoding="async"><span class="cap">Oh My Tadka · Food</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-dalmirah.jpg" width="1000" height="1500" alt="Dalmirah co-ord set fashion shoot" loading="lazy" decoding="async"><span class="cap">Dalmirah · Fashion</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/studio-editorial.jpg" width="834" height="1254" alt="Black and white editorial portrait" loading="lazy" decoding="async"><span class="cap">Editorial · Portrait</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-wood-house.jpg" width="1000" height="670" alt="Wood House body butter shoot with model" loading="lazy" decoding="async"><span class="cap">Wood House · Skincare</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-flat-n-heels.jpg" width="1000" height="1504" alt="Flat N Heels footwear campaign" loading="lazy" decoding="async"><span class="cap">Flat N Heels · Footwear</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-drink-velna.jpg" width="1000" height="667" alt="Velna dried date mix on a bed of grains" loading="lazy" decoding="async"><span class="cap">Velna · Food</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-vit-chic.jpg" width="1000" height="1500" alt="Vit & Chic lip colour shoot" loading="lazy" decoding="async"><span class="cap">Vit &amp; Chic · Beauty</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/lots-blue-legacy-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Blue Legacy in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-bath-alchemy.jpg" width="1000" height="667" alt="Bath Alchemy body wash flat lay" loading="lazy" decoding="async"><span class="cap">Bath Alchemy · Product</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-jheeni.jpg" width="1000" height="1504" alt="Jheeni block-print saree shoot on location" loading="lazy" decoding="async"><span class="cap">Jheeni · Fashion</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-evina.jpg" width="1000" height="1500" alt="Evina hair serum dropper shot" loading="lazy" decoding="async"><span class="cap">Evina · Product</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-kasa.jpg" width="1000" height="670" alt="Kasa Furniture boucle sofa interior" loading="lazy" decoding="async"><span class="cap">Kasa · Interiors</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-le-signor.jpg" width="1000" height="1496" alt="Le Signor night cream outdoors" loading="lazy" decoding="async"><span class="cap">Le Signor · Skincare</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-breads-moulds.jpg" width="1000" height="1250" alt="Breads and Moulds caramel cake" loading="lazy" decoding="async"><span class="cap">Breads &amp; Moulds · Bakery</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-nirvikalpa.jpg" width="1000" height="1504" alt="Nirvikalpa under-eye cream with model" loading="lazy" decoding="async"><span class="cap">Nirvikalpa · Ayurveda</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-irish-brewery.jpg" width="1000" height="1500" alt="The Irish Brewery caramel shake" loading="lazy" decoding="async"><span class="cap">The Irish Brewery · F&amp;B</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/shoot-mimi-crunch.jpg" width="1000" height="670" alt="Mimi Crunch millet pack" loading="lazy" decoding="async"><span class="cap">Mimi Crunch · Food</span></button>
-      <button class="rv" data-cat="studios"><img src="assets/lots-her-secret-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Her Secret in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-01.jpg" width="912" height="1140" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-02.jpg" width="1023" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-03.jpg" width="911" height="1133" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-04.jpg" width="834" height="1251" alt="Atraski Fashion shoot, menswear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Menswear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-05.jpg" width="710" height="720" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-06.jpg" width="719" height="716" alt="Atraski Fashion shoot, co-ords" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Co-ords</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-07.jpg" width="911" height="1145" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-08.jpg" width="911" height="1123" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-09.jpg" width="932" height="607" alt="Atraski Fashion shoot, occasionwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Occasionwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-10.jpg" width="1028" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-11.jpg" width="593" height="720" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-12.jpg" width="834" height="1251" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-13.jpg" width="911" height="1137" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-14.jpg" width="581" height="719" alt="Atraski Fashion shoot, resortwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Resortwear</span></button>
-      <button class="rv off" data-cat="fashion"><img src="assets/fashion-15.jpg" width="720" height="716" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-01.jpg" width="1360" height="756" alt="Meta Creator Day Kolkata stage" loading="lazy" decoding="async"><span class="cap">Events · Brand experience</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-02.jpg" width="1274" height="833" alt="MACO 50 years gala stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary gala</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-03.jpg" width="1276" height="829" alt="Lexus ES and RX launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-04.jpg" width="1276" height="808" alt="Magnum activation during Durga Puja" loading="lazy" decoding="async"><span class="cap">Events · Brand activation</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-05.jpg" width="1266" height="833" alt="Abhinandan award ceremony" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-06.jpg" width="1459" height="664" alt="Tata Metaliks 25 years stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-07.jpg" width="1246" height="834" alt="Yamaha R15 launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-08.jpg" width="1263" height="833" alt="Servo and IndianOil exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-09.jpg" width="1270" height="833" alt="Indiabulls Pharmaceuticals live concert" loading="lazy" decoding="async"><span class="cap">Events · Live concert</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-10.jpg" width="1204" height="859" alt="ICICI Prudential Bandhan 2022 conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-11.jpg" width="1276" height="827" alt="Apollo launch stage" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-12.jpg" width="1274" height="834" alt="GSK exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-13.jpg" width="1459" height="582" alt="CWBTA Trade Excellence Award 2021" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-14.jpg" width="1458" height="667" alt="Castrol Make Tomorrow Bigger conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
-      <button class="rv off" data-cat="events"><img src="assets/event-15.jpg" width="1458" height="665" alt="Dalmia OCL live show" loading="lazy" decoding="async"><span class="cap">Events · Live show</span></button>
+      <button data-cat="studios"><img src="assets/shoot-florencia.jpg" width="1000" height="1504" alt="Florencia body scrub shoot with model" loading="lazy" decoding="async"><span class="cap">Florencia · Beauty</span></button>
+      <button data-cat="studios"><img src="assets/shoot-oh-my-tadka.jpg" width="1000" height="667" alt="Oh My Tadka chutney flat lay" loading="lazy" decoding="async"><span class="cap">Oh My Tadka · Food</span></button>
+      <button data-cat="studios"><img src="assets/shoot-dalmirah.jpg" width="1000" height="1500" alt="Dalmirah co-ord set fashion shoot" loading="lazy" decoding="async"><span class="cap">Dalmirah · Fashion</span></button>
+      <button data-cat="studios"><img src="assets/studio-editorial.jpg" width="834" height="1254" alt="Black and white editorial portrait" loading="lazy" decoding="async"><span class="cap">Editorial · Portrait</span></button>
+      <button data-cat="studios"><img src="assets/shoot-wood-house.jpg" width="1000" height="670" alt="Wood House body butter shoot with model" loading="lazy" decoding="async"><span class="cap">Wood House · Skincare</span></button>
+      <button data-cat="studios"><img src="assets/shoot-flat-n-heels.jpg" width="1000" height="1504" alt="Flat N Heels footwear campaign" loading="lazy" decoding="async"><span class="cap">Flat N Heels · Footwear</span></button>
+      <button data-cat="studios"><img src="assets/shoot-drink-velna.jpg" width="1000" height="667" alt="Velna dried date mix on a bed of grains" loading="lazy" decoding="async"><span class="cap">Velna · Food</span></button>
+      <button data-cat="studios"><img src="assets/shoot-vit-chic.jpg" width="1000" height="1500" alt="Vit & Chic lip colour shoot" loading="lazy" decoding="async"><span class="cap">Vit &amp; Chic · Beauty</span></button>
+      <button data-cat="studios"><img src="assets/lots-blue-legacy-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Blue Legacy in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
+      <button data-cat="studios"><img src="assets/shoot-bath-alchemy.jpg" width="1000" height="667" alt="Bath Alchemy body wash flat lay" loading="lazy" decoding="async"><span class="cap">Bath Alchemy · Product</span></button>
+      <button data-cat="studios"><img src="assets/shoot-jheeni.jpg" width="1000" height="1504" alt="Jheeni block-print saree shoot on location" loading="lazy" decoding="async"><span class="cap">Jheeni · Fashion</span></button>
+      <button data-cat="studios"><img src="assets/shoot-evina.jpg" width="1000" height="1500" alt="Evina hair serum dropper shot" loading="lazy" decoding="async"><span class="cap">Evina · Product</span></button>
+      <button data-cat="studios"><img src="assets/shoot-kasa.jpg" width="1000" height="670" alt="Kasa Furniture boucle sofa interior" loading="lazy" decoding="async"><span class="cap">Kasa · Interiors</span></button>
+      <button data-cat="studios"><img src="assets/shoot-le-signor.jpg" width="1000" height="1496" alt="Le Signor night cream outdoors" loading="lazy" decoding="async"><span class="cap">Le Signor · Skincare</span></button>
+      <button data-cat="studios"><img src="assets/shoot-breads-moulds.jpg" width="1000" height="1250" alt="Breads and Moulds caramel cake" loading="lazy" decoding="async"><span class="cap">Breads &amp; Moulds · Bakery</span></button>
+      <button data-cat="studios"><img src="assets/shoot-nirvikalpa.jpg" width="1000" height="1504" alt="Nirvikalpa under-eye cream with model" loading="lazy" decoding="async"><span class="cap">Nirvikalpa · Ayurveda</span></button>
+      <button data-cat="studios"><img src="assets/shoot-irish-brewery.jpg" width="1000" height="1500" alt="The Irish Brewery caramel shake" loading="lazy" decoding="async"><span class="cap">The Irish Brewery · F&amp;B</span></button>
+      <button data-cat="studios"><img src="assets/shoot-mimi-crunch.jpg" width="1000" height="670" alt="Mimi Crunch millet pack" loading="lazy" decoding="async"><span class="cap">Mimi Crunch · Food</span></button>
+      <button data-cat="studios"><img src="assets/lots-her-secret-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Her Secret in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-01.jpg" width="912" height="1140" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-02.jpg" width="1023" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-03.jpg" width="911" height="1133" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-04.jpg" width="834" height="1251" alt="Atraski Fashion shoot, menswear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Menswear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-05.jpg" width="710" height="720" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-06.jpg" width="719" height="716" alt="Atraski Fashion shoot, co-ords" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Co-ords</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-07.jpg" width="911" height="1145" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-08.jpg" width="911" height="1123" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-09.jpg" width="932" height="607" alt="Atraski Fashion shoot, occasionwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Occasionwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-10.jpg" width="1028" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-11.jpg" width="593" height="720" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-12.jpg" width="834" height="1251" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-13.jpg" width="911" height="1137" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-14.jpg" width="581" height="719" alt="Atraski Fashion shoot, resortwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Resortwear</span></button>
+      <button class="off" data-cat="fashion"><img src="assets/fashion-15.jpg" width="720" height="716" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-01.jpg" width="1360" height="756" alt="Meta Creator Day Kolkata stage" loading="lazy" decoding="async"><span class="cap">Events · Brand experience</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-02.jpg" width="1274" height="833" alt="MACO 50 years gala stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary gala</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-03.jpg" width="1276" height="829" alt="Lexus ES and RX launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-04.jpg" width="1276" height="808" alt="Magnum activation during Durga Puja" loading="lazy" decoding="async"><span class="cap">Events · Brand activation</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-05.jpg" width="1266" height="833" alt="Abhinandan award ceremony" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-06.jpg" width="1459" height="664" alt="Tata Metaliks 25 years stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-07.jpg" width="1246" height="834" alt="Yamaha R15 launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-08.jpg" width="1263" height="833" alt="Servo and IndianOil exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-09.jpg" width="1270" height="833" alt="Indiabulls Pharmaceuticals live concert" loading="lazy" decoding="async"><span class="cap">Events · Live concert</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-10.jpg" width="1204" height="859" alt="ICICI Prudential Bandhan 2022 conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-11.jpg" width="1276" height="827" alt="Apollo launch stage" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-12.jpg" width="1274" height="834" alt="GSK exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-13.jpg" width="1459" height="582" alt="CWBTA Trade Excellence Award 2021" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-14.jpg" width="1458" height="667" alt="Castrol Make Tomorrow Bigger conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
+      <button class="off" data-cat="events"><img src="assets/event-15.jpg" width="1458" height="665" alt="Dalmia OCL live show" loading="lazy" decoding="async"><span class="cap">Events · Live show</span></button>
     </div>
+    <div class="rail-nav" id="railNav"><span class="hint">Scroll or swipe to see more · tap a photo to enlarge</span><div><button type="button" id="railPrev" aria-label="Previous photos">←</button><button type="button" id="railNext" aria-label="Next photos">→</button></div></div>
     <div id="buzzPanel" hidden>
     <div class="cases-head rv"><h3>Brands we grow <em class="s">on social.</em></h3><p>Social media work by AT BUZZ, from content calendars to full Instagram identities. Tap a case to see it larger.</p></div>
     <div class="cases" id="cases">
@@ -976,31 +982,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       wi.textContent=d.t;wm.textContent=d.l;wm.href=d.h;
       if(d.p){wm.dataset.wp=d.p;wm.removeAttribute('target')}else{delete wm.dataset.wp;wm.target='_blank';wm.rel='noopener'}
       gal.hidden=k==='buzz';buzz.hidden=k!=='buzz';
-      gb.forEach(b=>{const on=b.dataset.cat===k;b.classList.toggle('off',!on);if(on){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}});
+      gb.forEach(b=>{const on=b.dataset.cat===k;b.classList.toggle('off',!on)});
       (k==='buzz'?cb:gb.filter(b=>!b.classList.contains('off'))).forEach(el=>el.classList.add('in'));lay()}});
-  // gap-free grid: portraits 1 cell, landscapes 2, panoramas 3; balance the count so the last row is full
-  function lay(){
-    const W=gal.clientWidth; if(!W) return;
-    const mob=matchMedia('(max-width:900px)').matches, g=mob?10:14;
-    const vis=gb.filter(b=>!b.classList.contains('off')), ra=b=>{const i=b.querySelector('img');return (+i.getAttribute('width'))/(+i.getAttribute('height'))};
-    const land=vis.every(b=>ra(b)>=1.2); gal.classList.toggle('land',land);
-    if(land){ // all landscape (events): equal 3:2 tiles, first one wide if the count is uneven
-      const cols=mob?2:3; vis.forEach((b,i)=>{b.classList.remove('big','s3');b.classList.toggle('s2',i===0&&vis.length%cols!==0&&cols===2)});
-      gal.style.gridAutoRows=Math.round((W-(cols-1)*g)/cols/1.5)+'px'; return}
-    const cols=mob?2:4;
-    const it=gb.filter(b=>!b.classList.contains('off')).map(b=>{const i=b.querySelector('img'),r=(+i.getAttribute('width'))/(+i.getAttribute('height'));return {b,r,s:r<1.2?1:(r<2.05||cols<4?2:3),big:false}});
-    const tot=()=>it.reduce((a,o)=>a+(o.big?4:o.s),0);
-    for(let n=0;n<6&&tot()%cols;n++){const need=cols-tot()%cols;
-      const wide=it.filter(o=>o.s===2).sort((a,b)=>b.r-a.r)[0], pan=it.filter(o=>o.s===3).sort((a,b)=>a.r-b.r)[0], por=it.find(o=>o.s===1&&!o.big);
-      if(need===1&&cols===4&&wide&&wide.r>1.6){wide.s=3;continue}
-      if((need===3||cols===2)&&por){por.big=true;continue}
-      if(pan){pan.s=2;continue}
-      if(por){por.big=true;continue}
-      break}
-    it.forEach(o=>{o.b.classList.toggle('big',o.big);o.b.classList.toggle('s2',!o.big&&o.s===2);o.b.classList.toggle('s3',!o.big&&o.s===3)});
-    gal.style.gridAutoRows=Math.round((W-(cols-1)*g)/cols*1.25)+'px';
-  }
-  lay(); let lt; addEventListener('resize',()=>{clearTimeout(lt);lt=setTimeout(lay,120)});
+  // film strip: each photo keeps its own shape; arrows page through it
+  const rn=$('#railNav'), rp=$('#railPrev'), rx=$('#railNext');
+  gb.forEach(b=>{const i=b.querySelector('img');b.style.setProperty('--ar',(+i.getAttribute('width'))/(+i.getAttribute('height')))});
+  const arrows=()=>{rp.disabled=gal.scrollLeft<8;rx.disabled=gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-8};
+  function lay(){const k=$('#filters .on').dataset.f;gal.classList.toggle('land',k==='events');rn.hidden=k==='buzz';gal.scrollLeft=0;arrows()}
+  rp.onclick=()=>gal.scrollBy({left:-gal.clientWidth*.8,behavior:'smooth'});
+  rx.onclick=()=>gal.scrollBy({left:gal.clientWidth*.8,behavior:'smooth'});
+  gal.addEventListener('scroll',arrows,{passive:true}); addEventListener('resize',arrows);
+  lay();
   wm.addEventListener('click',e=>{if(wm.dataset.wp){e.preventDefault();openP(+wm.dataset.wp)}});
 
   // pointer effects
