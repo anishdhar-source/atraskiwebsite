@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atraski — Inspiring India</title>
-<meta name="description" content="Atraski is an integrated creative and marketing group: strategy & growth, content studios, live experiences and technology — across Delhi, Kolkata and Mumbai.">
+<meta name="description" content="Atraski — Inspiring India. AT BUZZ (social &amp; performance marketing), Atraski Studios (shoots &amp; films), Atraski Events and Atraski Fashion, across Delhi, Kolkata, Mumbai and Bangalore.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta name="theme-color" content="#0b0b0d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atraski — Inspiring India">
-<meta property="og:description" content="Strategy, content studios, live experiences and technology — one integrated creative and marketing group.">
+<meta property="og:description" content="Social, shoots, events and faces — AT BUZZ, Atraski Studios, Atraski Events and Atraski Fashion.">
 <meta property="og:url" content="https://anishdhar-source.github.io/atraskiwebsite/">
 <meta property="og:image" content="https://anishdhar-source.github.io/atraskiwebsite/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -415,6 +415,43 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 .lbar button:hover{background:var(--accent);transform:scale(1.08)}
 .lbar b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;color:var(--accent2);margin-right:8px}
 
+
+/* instagram grids */
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.ig-card{position:relative;border-radius:18px;overflow:hidden;background:var(--bg2);aspect-ratio:4/5;display:block;border:1px solid var(--line);transition:transform .45s var(--ease),border-color .35s,box-shadow .4s}
+.ig-card.wide{aspect-ratio:auto;grid-column:span 2}
+@media (max-width:560px){.ig-card.wide{grid-column:auto;aspect-ratio:4/3}}
+.ig-card img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ig-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 30px 60px -30px rgba(236,47,139,.6)}
+.ig-card:hover img{transform:scale(1.05)}
+.ig-card .cap{position:absolute;left:12px;right:12px;bottom:12px;font-size:12px;font-weight:700;line-height:1.35;color:#fff;background:rgba(11,11,13,.72);backdrop-filter:blur(6px);padding:8px 11px;border-radius:12px}
+.ig-card .cap small{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.ig-card .reel{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,13,.65);font-size:12px}
+.handles{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.handles a{border:1px solid var(--line);padding:9px 15px;border-radius:999px;font-weight:700;font-size:14px;transition:background .25s,color .25s,border-color .25s}
+.handles a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.talks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:860px){.talks{grid-template-columns:1fr}}
+.talk{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2);display:flex;flex-direction:column;transition:transform .45s var(--ease),border-color .35s}
+.talk:hover{transform:translateY(-6px);border-color:var(--accent)}
+.talk .ti{aspect-ratio:16/10;overflow:hidden}
+.talk .ti img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.talk:hover .ti img{transform:scale(1.05)}
+.talk .tb{padding:18px 20px 20px;display:grid;gap:6px}
+.talk small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.talk b{font-family:var(--display);font-size:clamp(19px,1.6vw,23px);letter-spacing:-.02em;line-height:1.2}
+.talk span{color:var(--muted);font-size:15px}
+.lbar a{font-weight:700;color:var(--accent2);border-bottom:1px solid currentColor;margin-left:10px;font-size:13px}
+.pbox .links{display:flex;flex-wrap:wrap;gap:8px}
+.pbox .links a{border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:14px;font-weight:700;color:var(--c)}
+.pbox .links a:hover{background:var(--c);color:#0b0b0d}
+
+.ig-grid.ideas{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1100px){.ig-grid.ideas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.ig-grid.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ideas .cap{display:none}
+.ig-grid.life{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.ig-grid.life{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* reveals */
 .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -431,9 +468,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   <a href="#top" class="logo" aria-label="Atraski — Inspiring India, home"><img src="assets/logo-atraski.png" alt="Atraski — Inspiring India"></a>
   <ul>
     <li><a href="#pillars">What we do</a></li>
-    <li><a href="#brands">Brands</a></li>
     <li><a href="#work">Work</a></li>
-    <li><a href="#about">About</a></li>
+    <li><a href="#ideas">Ideas</a></li>
+    <li><a href="#life">Life</a></li>
     <li><a href="#offices">Offices</a></li>
     <li><a href="#careers">Careers</a></li>
   </ul>
@@ -442,32 +479,32 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 </nav>
 <div class="mnav" id="mnav">
   <button id="mclose" aria-label="Close menu">✕</button>
-  <a href="#pillars">What we do</a><a href="#brands">Brands</a><a href="#work">Work</a><a href="#about">About</a><a href="#offices">Offices</a><a href="#careers">Careers</a><a href="#" data-enquire style="color:var(--accent)">Let's talk →</a>
+  <a href="#pillars">What we do</a><a href="#work">Work</a><a href="#ideas">Ideas</a><a href="#life">Life</a><a href="#offices">Offices</a><a href="#careers">Careers</a><a href="#" data-enquire style="color:var(--accent)">Let's talk →</a>
 </div>
 
 <header class="hero" id="top">
   <div class="hero-bg" id="heroBg">
-    <video class="on" muted playsinline preload="auto" poster="assets/hero-bath-alchemy.jpg" data-cap="Bath Alchemy · Atraski Studios" aria-label="Bath Alchemy reel by Atraski Studios"><source src="assets/hero-bath-alchemy.mp4" type="video/mp4"></video>
-    <video muted playsinline preload="none" poster="assets/hero-le-signor.jpg" data-cap="Le Signor · Atraski Studios" aria-label="Le Signor reel by Atraski Studios"><source src="assets/hero-le-signor.mp4" type="video/mp4"></video>
-    <video muted playsinline preload="none" poster="assets/hero-wood-house.jpg" data-cap="Wood House · Atraski Studios" aria-label="Wood House reel by Atraski Studios"><source src="assets/hero-wood-house.mp4" type="video/mp4"></video>
-    <video muted playsinline preload="none" poster="assets/hero-irish-brewery.jpg" data-cap="The Irish Brewery · Atraski Studios" aria-label="The Irish Brewery reel by Atraski Studios"><source src="assets/hero-irish-brewery.mp4" type="video/mp4"></video>
-    <span class="hero-cap" id="heroCap">Bath Alchemy · Atraski Studios</span>
+    <video class="on" muted playsinline preload="auto" poster="assets/hero/buzz.jpg" data-cap="Mucco campaign · AT BUZZ" aria-label="Mucco campaign · AT BUZZ reel"><source src="assets/hero/buzz.mp4" type="video/mp4"></video>
+    <video muted playsinline preload="none" poster="assets/hero/studios.jpg" data-cap="Florencia shoot · Atraski Studios" aria-label="Florencia shoot · Atraski Studios reel"><source src="assets/hero/studios.mp4" type="video/mp4"></video>
+    <video muted playsinline preload="none" poster="assets/hero/events.jpg" data-cap="Women bikers ride · Atraski Events" aria-label="Women bikers ride · Atraski Events reel"><source src="assets/hero/events.mp4" type="video/mp4"></video>
+    <video muted playsinline preload="none" poster="assets/hero/fashion.jpg" data-cap="Alltogether Collective · Atraski Fashion" aria-label="Alltogether Collective · Atraski Fashion reel"><source src="assets/hero/fashion.mp4" type="video/mp4"></video>
+    <span class="hero-cap" id="heroCap">Mucco campaign · AT BUZZ</span>
   </div>
   <div class="spot" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow" style="margin-bottom:22px">Integrated creative &amp; marketing group</p>
+    <p class="eyebrow" style="margin-bottom:22px">Atraski · Inspiring India</p>
     <h1>
-      <span class="line"><span>We build</span></span>
+      <span class="line"><span>We create</span></span>
       <span class="line"><span><span class="rotator" id="rotator">growth</span></span></span>
-      <span class="line"><span>that scales.</span></span>
+      <span class="line"><span>for brands.</span></span>
     </h1>
     <div class="hero-row">
-      <p class="lead">Strategy, content, live experiences and technology — four specialist pillars under one leadership system, delivering measurable brand growth across India.</p>
-      <div class="hero-tabs" id="heroTabs" aria-label="Pillars">
-        <button class="on" data-i="0">Strategy<i></i></button>
+      <p class="lead">Social media and performance marketing with AT BUZZ, shoots and films with Atraski Studios, events with Atraski Events and faces with Atraski Fashion — from Delhi, Kolkata, Mumbai and Bangalore.</p>
+      <div class="hero-tabs" id="heroTabs" aria-label="Our brands">
+        <button class="on" data-i="0">AT BUZZ<i></i></button>
         <button data-i="1">Studios<i></i></button>
-        <button data-i="2">Live<i></i></button>
-        <button data-i="3">Tech<i></i></button>
+        <button data-i="2">Events<i></i></button>
+        <button data-i="3">Fashion<i></i></button>
       </div>
     </div>
   </div>
@@ -475,8 +512,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>Brand Strategy</span><span>Performance Marketing</span><span>Photography &amp; Films</span><span>Brand Experiences</span><span>Activations</span><span>Digital Platforms</span>
-  <span>Brand Strategy</span><span>Performance Marketing</span><span>Photography &amp; Films</span><span>Brand Experiences</span><span>Activations</span><span>Digital Platforms</span>
+  <span>Social Media</span><span>Performance Marketing</span><span>Influencer Campaigns</span><span>Product Shoots</span><span>Brand Films</span><span>Corporate Events</span><span>Model Roster</span><span>Runway Shows</span>
+  <span>Social Media</span><span>Performance Marketing</span><span>Influencer Campaigns</span><span>Product Shoots</span><span>Brand Films</span><span>Corporate Events</span><span>Model Roster</span><span>Runway Shows</span>
 </div></div>
 
 <div class="wrap featured rv">
@@ -487,150 +524,95 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 <section id="pillars">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="sec-num">01 — WHAT WE DO</span><h2>Four pillars. <em class="s">One system.</em></h2></div>
-      <p>Each vertical has a clear mandate, accountable leadership and standardised execution — connected through structured workflows and internal SLAs. Tap a pillar to open it.</p>
+      <div><span class="sec-num">01 — WHAT WE DO</span><h2>Four brands. <em class="s">One team.</em></h2></div>
+      <p>What we do every day, straight from our Instagram feeds. Tap a brand to see the services, its page and its website.</p>
     </div>
     <div class="verts rv" id="verts">
       <button class="vert act" style="--c:var(--c1)" data-p="0">
-        <img src="assets/pillar-strategy.jpg" alt="">
+        <img src="assets/ig/bz-light.jpg" alt="">
         <span class="tag">AT BUZZ</span><span class="num">01</span>
-        <span class="body"><h3>Strategy &amp; Growth</h3><span class="more">
-          <p>Owns brand strategy, performance marketing and growth roadmaps — the strategic brain of the group.</p>
-          <span class="open"><b>+</b> Explore pillar</span></span></span>
+        <span class="body"><h3>Social &amp; Performance</h3><span class="more">
+          <p>Social media, performance marketing and influencer campaigns that get brands seen and remembered.</p>
+          <span class="open"><b>+</b> Explore</span></span></span>
       </button>
       <button class="vert" style="--c:var(--c2)" data-p="1">
-        <img src="assets/shoot-jheeni.jpg" alt="">
+        <img src="assets/ig/st-beauty-trio.jpg" alt="">
         <span class="tag">STUDIOS</span><span class="num">02</span>
-        <span class="body"><h3>Content &amp; Visual</h3><span class="more">
-          <p>A high-end content house for photography, films and production aligned to strategic intent.</p>
-          <span class="open"><b>+</b> Explore pillar</span></span></span>
+        <span class="body"><h3>Shoots &amp; Films</h3><span class="more">
+          <p>Product, model and campaign shoots plus reels and brand films, produced in-house.</p>
+          <span class="open"><b>+</b> Explore</span></span></span>
       </button>
       <button class="vert" style="--c:var(--c3)" data-p="2">
-        <img src="assets/pillar-live.jpg" alt="">
-        <span class="tag">LIVE</span><span class="num">03</span>
-        <span class="body"><h3>Experiences &amp; Activations</h3><span class="more">
-          <p>Large-scale brand experiences, corporate events and immersive activations — sketch to fabrication.</p>
-          <span class="open"><b>+</b> Explore pillar</span></span></span>
+        <img src="assets/ig/ev-welspun.jpg" alt="">
+        <span class="tag">EVENTS</span><span class="num">03</span>
+        <span class="body"><h3>Corporate Events</h3><span class="more">
+          <p>Annual meets, award nights, anniversaries and launches, from stage design to show day.</p>
+          <span class="open"><b>+</b> Explore</span></span></span>
       </button>
       <button class="vert" style="--c:var(--c4)" data-p="3">
-        <img src="assets/pillar-tech.jpg" alt="">
-        <span class="tag">ATT</span><span class="num">04</span>
-        <span class="body"><h3>Technology Transformations</h3><span class="more">
-          <p>The technology vertical building the digital platforms that let every pillar execute at scale.</p>
-          <span class="open"><b>+</b> Explore pillar</span></span></span>
+        <img src="assets/ig/fa-runway-1.jpg" alt="">
+        <span class="tag">FASHION</span><span class="num">04</span>
+        <span class="body"><h3>Faces &amp; Runway</h3><span class="more">
+          <p>A model roster for shows, brand shoots and campaigns, with runway production.</p>
+          <span class="open"><b>+</b> Explore</span></span></span>
       </button>
     </div>
     <p class="swipe-hint">Swipe to explore →</p>
   </div>
 </section>
 
-<section id="brands" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="sec-num">02 — OUR BRANDS</span><h2>The Atraski <em class="s">family.</em></h2></div>
-      <p>Brands from the Atraski portfolio. Each one runs on its own and has its own website — take a look.</p>
-    </div>
-    <div class="brands">
-      <a class="brand rv" style="--c:var(--c1)" href="https://atbuzz.in/" target="_blank" rel="noopener">
-        <div class="brand-logo"><img src="assets/brand-atbuzz.png" alt="AT BUZZ logo" loading="lazy"></div>
-        <div class="brand-body"><span class="brand-kind">Marketing</span><h3>AT BUZZ</h3><p>360° marketing — social, content, performance and influencer campaigns.</p><span class="brand-link">atbuzz.in <span class="ext">↗</span></span></div>
-      </a>
-      <a class="brand rv" style="--c:var(--c3);transition-delay:.06s" href="https://atraskievents.in/" target="_blank" rel="noopener">
-        <div class="brand-logo"><img src="assets/brand-events.png" alt="ATRASKI EVENTS logo" loading="lazy"></div>
-        <div class="brand-body"><span class="brand-kind">Events</span><h3>ATRASKI EVENTS</h3><p>Experiential events — from sketches to 3D design to final fabrication.</p><span class="brand-link">atraskievents.in <span class="ext">↗</span></span></div>
-      </a>
-      <a class="brand rv" style="--c:var(--c2);transition-delay:.12s" href="https://atraskifashion.in/" target="_blank" rel="noopener">
-        <div class="brand-logo"><img src="assets/brand-fashion.png" alt="ATRASKI FASHION logo" loading="lazy"></div>
-        <div class="brand-body"><span class="brand-kind">Fashion</span><h3>ATRASKI FASHION</h3><p>Fashion production and talent — styling, shoots and complete brand management.</p><span class="brand-link">atraskifashion.in <span class="ext">↗</span></span></div>
-      </a>
-      <a class="brand rv" style="--c:var(--c4);transition-delay:.18s" href="#pillars" data-pillar="1">
-        <div class="brand-logo"><span class="wordmark">ATRASKI<br>STUDIOS</span></div>
-        <div class="brand-body"><span class="brand-kind">Content &amp; production</span><h3>ATRASKI STUDIOS</h3><p>A high-end content house for photography, films and production, built for every platform.</p><span class="brand-link">Explore Studios <span class="ext">↗</span></span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b><span data-count="100">0</span><sup>+</sup></b><span>Clients</span></div>
-      <div class="stat"><b><span data-count="100">0</span><sup>+</sup></b><span>Successful campaigns</span></div>
-      <div class="stat"><b><span data-count="70">0</span><sup>+</sup></b><span>In-house experts</span></div>
-      <div class="stat"><b><span data-count="3">0</span></b><span>Offices across India</span></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0" aria-label="Clients">
-  <div class="logo-band rv">
-    <div class="band-head"><b><span style="color:var(--accent)">100+</span> brands trust us</b><small>From heritage names to new-age innovators</small></div>
-    <div class="clients"><div class="track" id="clientsA"></div></div>
-    <div class="clients rev"><div class="track" id="clientsB"></div></div>
-  </div>
-</section>
-
 <section id="work" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="sec-num">03 — WORK</span><h2>Work across <em class="s">the group.</em></h2></div>
-      <p><span id="workIntro">Atraski Studios: product, model and campaign shoots across beauty, food, fashion and interiors, shot and styled in-house.</span> <a id="workMore" class="more-link" href="#pillars" data-wp="1">Explore Studios →</a></p>
+      <div><span class="sec-num">02 — LATEST WORK</span><h2>Fresh off <em class="s">the feed.</em></h2></div>
+      <p><span id="workIntro"></span> <a id="workMore" class="more-link" href="https://www.instagram.com/atbuzzofficial/" target="_blank" rel="noopener"></a></p>
     </div>
-    <div class="filters worktabs rv" id="filters" role="tablist" aria-label="Portfolio"><button class="on" data-f="studios">Atraski Studios</button><button data-f="fashion">Atraski Fashion</button><button data-f="events">Atraski Events</button><button data-f="buzz">AT BUZZ · Social</button></div>
+    <div class="filters worktabs rv" id="filters" role="tablist" aria-label="Portfolio"><button class="on" data-f="buzz">AT BUZZ</button><button data-f="studios">Atraski Studios</button><button data-f="events">Atraski Events</button><button data-f="fashion">Atraski Fashion</button></div>
     <div class="gallery" id="gallery">
-      <button data-cat="studios"><img src="assets/shoot-florencia.jpg" width="1000" height="1504" alt="Florencia body scrub shoot with model" loading="lazy" decoding="async"><span class="cap">Florencia · Beauty</span></button>
-      <button data-cat="studios"><img src="assets/shoot-oh-my-tadka.jpg" width="868" height="1084" alt="Oh My Tadka chutney pouch in window light" loading="lazy" decoding="async"><span class="cap">Oh My Tadka · Food</span></button>
-      <button data-cat="studios"><img src="assets/shoot-dalmirah.jpg" width="1100" height="1374" alt="Dalmirah campaign portrait" loading="lazy" decoding="async"><span class="cap">Dalmirah · Fashion</span></button>
-      <button data-cat="studios"><img src="assets/shoot-florencia-scrub.jpg" width="800" height="1000" alt="Florencia Ultra Brightening body scrub product shot" loading="lazy" decoding="async"><span class="cap">Florencia · Product</span></button>
-      <button data-cat="studios"><img src="assets/shoot-wood-house.jpg" width="1100" height="1375" alt="Wood House Herbals campaign with product jar" loading="lazy" decoding="async"><span class="cap">Wood House · Skincare</span></button>
-      <button data-cat="studios"><img src="assets/shoot-flat-n-heels.jpg" width="1100" height="1375" alt="Flat N Heels red platform heels campaign" loading="lazy" decoding="async"><span class="cap">Flat N Heels · Footwear</span></button>
-      <button data-cat="studios"><img src="assets/shoot-drink-velna.jpg" width="1000" height="667" alt="Velna dried date mix on a bed of grains" loading="lazy" decoding="async"><span class="cap">Velna · Food</span></button>
-      <button data-cat="studios"><img src="assets/shoot-vit-chic.jpg" width="1100" height="1377" alt="Vit & Chic makeup campaign" loading="lazy" decoding="async"><span class="cap">Vit &amp; Chic · Beauty</span></button>
-      <button data-cat="studios"><img src="assets/lots-blue-legacy-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Blue Legacy in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button data-cat="studios"><img src="assets/shoot-bath-alchemy.jpg" width="1100" height="1377" alt="Bath Alchemy body wash campaign" loading="lazy" decoding="async"><span class="cap">Bath Alchemy · Product</span></button>
-      <button data-cat="studios"><img src="assets/shoot-jheeni.jpg" width="998" height="1248" alt="Jheeni block-print saree portrait outdoors" loading="lazy" decoding="async"><span class="cap">Jheeni · Fashion</span></button>
-      <button data-cat="studios"><img src="assets/shoot-evina.jpg" width="1000" height="1500" alt="Evina hair serum dropper shot" loading="lazy" decoding="async"><span class="cap">Evina · Product</span></button>
-      <button data-cat="studios"><img src="assets/shoot-kasa.jpg" width="1100" height="1375" alt="Kasa Furniture showroom" loading="lazy" decoding="async"><span class="cap">Kasa · Interiors</span></button>
-      <button data-cat="studios"><img src="assets/shoot-le-signor.jpg" width="1100" height="992" alt="Le Signor campaign" loading="lazy" decoding="async"><span class="cap">Le Signor · Skincare</span></button>
-      <button data-cat="studios"><img src="assets/shoot-breads-moulds.jpg" width="1100" height="677" alt="Breads & Moulds mud cake" loading="lazy" decoding="async"><span class="cap">Breads &amp; Moulds · Bakery</span></button>
-      <button data-cat="studios"><img src="assets/shoot-nirvikalpa.jpg" width="1100" height="688" alt="Nirvikalpa Ayurveda Kumkumadi oil" loading="lazy" decoding="async"><span class="cap">Nirvikalpa · Ayurveda</span></button>
-      <button data-cat="studios"><img src="assets/shoot-irish-brewery.jpg" width="1100" height="735" alt="The Irish Brewery stew plate" loading="lazy" decoding="async"><span class="cap">The Irish Brewery · F&amp;B</span></button>
-      <button data-cat="studios"><img src="assets/shoot-mimi-crunch.jpg" width="1000" height="670" alt="Mimi Crunch millet pack" loading="lazy" decoding="async"><span class="cap">Mimi Crunch · Food</span></button>
-      <button data-cat="studios"><img src="assets/lots-her-secret-light.jpg" width="1100" height="1100" alt="Lord of the Senses, Her Secret in window light" loading="lazy" decoding="async"><span class="cap">Lord of the Senses · Fragrance</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-01.jpg" width="912" height="1140" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-02.jpg" width="1023" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-03.jpg" width="911" height="1133" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-04.jpg" width="834" height="1251" alt="Atraski Fashion shoot, menswear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Menswear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-05.jpg" width="710" height="720" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-06.jpg" width="719" height="716" alt="Atraski Fashion shoot, co-ords" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Co-ords</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-07.jpg" width="911" height="1145" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-08.jpg" width="911" height="1123" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-09.jpg" width="932" height="607" alt="Atraski Fashion shoot, occasionwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Occasionwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-10.jpg" width="1028" height="1016" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-11.jpg" width="593" height="720" alt="Atraski Fashion shoot, festive" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Festive</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-12.jpg" width="834" height="1251" alt="Atraski Fashion shoot, westernwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Westernwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-13.jpg" width="911" height="1137" alt="Atraski Fashion shoot, ethnicwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Ethnicwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-14.jpg" width="581" height="719" alt="Atraski Fashion shoot, resortwear" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Resortwear</span></button>
-      <button class="off" data-cat="fashion"><img src="assets/fashion-15.jpg" width="720" height="716" alt="Atraski Fashion shoot, sarees" loading="lazy" decoding="async"><span class="cap">Atraski Fashion · Sarees</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-01.jpg" width="1360" height="756" alt="Meta Creator Day Kolkata stage" loading="lazy" decoding="async"><span class="cap">Events · Brand experience</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-02.jpg" width="1274" height="833" alt="MACO 50 years gala stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary gala</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-03.jpg" width="1276" height="829" alt="Lexus ES and RX launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-04.jpg" width="1276" height="808" alt="Magnum activation during Durga Puja" loading="lazy" decoding="async"><span class="cap">Events · Brand activation</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-05.jpg" width="1266" height="833" alt="Abhinandan award ceremony" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-06.jpg" width="1459" height="664" alt="Tata Metaliks 25 years stage" loading="lazy" decoding="async"><span class="cap">Events · Anniversary</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-07.jpg" width="1246" height="834" alt="Yamaha R15 launch" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-08.jpg" width="1263" height="833" alt="Servo and IndianOil exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-09.jpg" width="1270" height="833" alt="Indiabulls Pharmaceuticals live concert" loading="lazy" decoding="async"><span class="cap">Events · Live concert</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-10.jpg" width="1204" height="859" alt="ICICI Prudential Bandhan 2022 conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-11.jpg" width="1276" height="827" alt="Apollo launch stage" loading="lazy" decoding="async"><span class="cap">Events · Product launch</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-12.jpg" width="1274" height="834" alt="GSK exhibition stall" loading="lazy" decoding="async"><span class="cap">Events · Exhibition stall</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-13.jpg" width="1459" height="582" alt="CWBTA Trade Excellence Award 2021" loading="lazy" decoding="async"><span class="cap">Events · Award ceremony</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-14.jpg" width="1458" height="667" alt="Castrol Make Tomorrow Bigger conference" loading="lazy" decoding="async"><span class="cap">Events · Conference</span></button>
-      <button class="off" data-cat="events"><img src="assets/event-15.jpg" width="1458" height="665" alt="Dalmia OCL live show" loading="lazy" decoding="async"><span class="cap">Events · Live show</span></button>
+      <button data-cat="buzz" data-ig="https://www.instagram.com/reel/Danzsp4z4Bp/"><img src="assets/ig/bz-light.jpg" width="506" height="900" alt="Street marketing activation" loading="lazy" decoding="async"><span class="cap">Street marketing activation</span></button>
+      <button data-cat="buzz" data-ig="https://www.instagram.com/reel/DeOHFnJz3-V/"><img src="assets/ig/bz-perfume.jpg" width="507" height="900" alt="Bolin · Arabian Tobacco" loading="lazy" decoding="async"><span class="cap">Bolin · Arabian Tobacco</span></button>
+      <button data-cat="buzz" data-ig="https://www.instagram.com/reel/DcixtE1omur/"><img src="assets/ig/st-mucco.jpg" width="507" height="900" alt="Mucco · Rakhi campaign" loading="lazy" decoding="async"><span class="cap">Mucco · Rakhi campaign</span></button>
+      <button data-cat="buzz" data-ig="https://www.instagram.com/reel/DR4fAKME8aq/"><img src="assets/ig/hiring.jpg" width="507" height="900" alt="AT BUZZ · We are hiring" loading="lazy" decoding="async"><span class="cap">AT BUZZ · We are hiring</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/reel/DRPFTJeEmIL/"><img src="assets/ig/st-beauty-trio.jpg" width="506" height="900" alt="Vit &amp; Chic · Beauty" loading="lazy" decoding="async"><span class="cap">Vit &amp; Chic · Beauty</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/reel/Dd3uCaiTBx-/"><img src="assets/ig/st-florencia.jpg" width="506" height="900" alt="Florencia · BTS" loading="lazy" decoding="async"><span class="cap">Florencia · BTS</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/reel/Dd_mDqivuVI/"><img src="assets/ig/st-pack-bts.jpg" width="506" height="900" alt="Chutney pack · Product" loading="lazy" decoding="async"><span class="cap">Chutney pack · Product</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/p/DalCnN-kso5/"><img src="assets/ig/st-bodyoil.jpg" width="719" height="900" alt="Body oil · Product" loading="lazy" decoding="async"><span class="cap">Body oil · Product</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/reel/DNqQI4jz4dx/"><img src="assets/ig/st-makeup.jpg" width="507" height="900" alt="Makeup · Beauty reel" loading="lazy" decoding="async"><span class="cap">Makeup · Beauty reel</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/p/DQY03E3Eqcg/"><img src="assets/ig/st-group.jpg" width="676" height="900" alt="Streetwear · Campaign" loading="lazy" decoding="async"><span class="cap">Streetwear · Campaign</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/p/DSZqJaVkjHV/"><img src="assets/ig/st-duo.jpg" width="900" height="900" alt="Eyewear · Campaign" loading="lazy" decoding="async"><span class="cap">Eyewear · Campaign</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/p/DREwW0QkqJU/"><img src="assets/ig/st-beauty.jpg" width="676" height="900" alt="Lipstick · Beauty" loading="lazy" decoding="async"><span class="cap">Lipstick · Beauty</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/p/DUaHyHdEiye/"><img src="assets/ig/st-portrait.jpg" width="752" height="900" alt="Portrait · Studio" loading="lazy" decoding="async"><span class="cap">Portrait · Studio</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/reel/DdWH_IMziWX/"><img src="assets/ig/st-bts.jpg" width="507" height="900" alt="Behind the scenes" loading="lazy" decoding="async"><span class="cap">Behind the scenes</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/reel/DN_FLsLksGQ/"><img src="assets/ig/st-bts-cam.jpg" width="506" height="900" alt="On set" loading="lazy" decoding="async"><span class="cap">On set</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/p/DTOCIJEDsII/"><img src="assets/ig/st-studio.jpg" width="900" height="563" alt="In the studio" loading="lazy" decoding="async"><span class="cap">In the studio</span></button>
+      <button class="off" data-cat="studios" data-ig="https://www.instagram.com/reel/DeTQ8etzJoW/"><img src="assets/ig/st-bikers.jpg" width="506" height="900" alt="Women bikers ride · Film" loading="lazy" decoding="async"><span class="cap">Women bikers ride · Film</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/Dd_fGRWmpeh/"><img src="assets/ig/ev-welspun.jpg" width="719" height="900" alt="Welspun · Dream Dare Deliver" loading="lazy" decoding="async"><span class="cap">Welspun · Dream Dare Deliver</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DQbbMC9krF_/"><img src="assets/ig/ev-te.jpg" width="685" height="900" alt="TE Connectivity · Annual Meet 2025" loading="lazy" decoding="async"><span class="cap">TE Connectivity · Annual Meet 2025</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DI0_ecQS8LR/"><img src="assets/ig/ev-maco.jpg" width="900" height="506" alt="MACO · 50 years" loading="lazy" decoding="async"><span class="cap">MACO · 50 years</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DF8J99tSDsg/"><img src="assets/ig/ev-tata.jpg" width="900" height="506" alt="Tata Metaliks · 25 years" loading="lazy" decoding="async"><span class="cap">Tata Metaliks · 25 years</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DGyPVY7SpUs/"><img src="assets/ig/ev-pidilite.jpg" width="900" height="506" alt="Pidilite · Conference" loading="lazy" decoding="async"><span class="cap">Pidilite · Conference</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DGivOizSyvT/"><img src="assets/ig/ev-ultratech.jpg" width="900" height="506" alt="UltraTech · Conference" loading="lazy" decoding="async"><span class="cap">UltraTech · Conference</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DGBS8WfSRNT/"><img src="assets/ig/ev-abp.jpg" width="900" height="506" alt="ABP Ananda · Stage" loading="lazy" decoding="async"><span class="cap">ABP Ananda · Stage</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DFsblfnyCie/"><img src="assets/ig/ev-aajtak.jpg" width="900" height="506" alt="Aaj Tak · Panchayat" loading="lazy" decoding="async"><span class="cap">Aaj Tak · Panchayat</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DFvZiK6S-J3/"><img src="assets/ig/ev-royalstag.jpg" width="900" height="506" alt="Royal Stag · Activation" loading="lazy" decoding="async"><span class="cap">Royal Stag · Activation</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DGTUTd0y3O5/"><img src="assets/ig/ev-brics.jpg" width="900" height="600" alt="BRICS · GCTC" loading="lazy" decoding="async"><span class="cap">BRICS · GCTC</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/p/DOQtvJJEimA/"><img src="assets/ig/ev-zwick.jpg" width="768" height="576" alt="Zwick Roell · Conference" loading="lazy" decoding="async"><span class="cap">Zwick Roell · Conference</span></button>
+      <button class="off" data-cat="events" data-ig="https://www.instagram.com/reel/DeZ5-gwi161/"><img src="assets/ig/ev-goa.jpg" width="506" height="900" alt="Goa · Venue recce" loading="lazy" decoding="async"><span class="cap">Goa · Venue recce</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/reel/DgftRsoyqfd/"><img src="assets/ig/fa-alltogether.jpg" width="506" height="900" alt="Alltogether Collective · Campaign" loading="lazy" decoding="async"><span class="cap">Alltogether Collective · Campaign</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/reel/De170zIyTa2/"><img src="assets/ig/fa-dalmirah.jpg" width="506" height="900" alt="D’Almirah · Different Vibes" loading="lazy" decoding="async"><span class="cap">D&#8217;Almirah · Different Vibes</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/reel/DegEFQoTs6g/"><img src="assets/ig/fa-lookbook.jpg" width="506" height="900" alt="Alltogether · Pre-lookbook" loading="lazy" decoding="async"><span class="cap">Alltogether · Pre-lookbook</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/DecAXxRpVW0/"><img src="assets/ig/fa-model-leah.jpg" width="720" height="900" alt="New face · Leah" loading="lazy" decoding="async"><span class="cap">New face · Leah</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/Dea0NRRJkB-/"><img src="assets/ig/fa-model-neha.jpg" width="720" height="900" alt="New face · Neha" loading="lazy" decoding="async"><span class="cap">New face · Neha</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/CnCLPISP45j/"><img src="assets/ig/fa-runway-1.jpg" width="720" height="900" alt="Runway" loading="lazy" decoding="async"><span class="cap">Runway</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/CmyvX3LvNTN/"><img src="assets/ig/fa-runway-2.jpg" width="720" height="900" alt="Runway" loading="lazy" decoding="async"><span class="cap">Runway</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/Cmq-GZcvc-H/"><img src="assets/ig/fa-runway-ddi.jpg" width="720" height="900" alt="DDI Hyderabad · Fashion week" loading="lazy" decoding="async"><span class="cap">DDI Hyderabad · Fashion week</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/Ck-R_aKvw2j/"><img src="assets/ig/fa-editorial.jpg" width="719" height="900" alt="Editorial" loading="lazy" decoding="async"><span class="cap">Editorial</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/CZ6GdhIP0ll/"><img src="assets/ig/fa-street.jpg" width="720" height="900" alt="Mumbai · Street style" loading="lazy" decoding="async"><span class="cap">Mumbai · Street style</span></button>
+      <button class="off" data-cat="fashion" data-ig="https://www.instagram.com/p/CW8ZQxCP7y0/"><img src="assets/ig/fa-team.jpg" width="900" height="554" alt="Show crew" loading="lazy" decoding="async"><span class="cap">Show crew</span></button>
     </div>
-    <div class="rail-nav" id="railNav"><span class="hint">Scroll or swipe to see more · tap a photo to enlarge</span><div><button type="button" id="railPrev" aria-label="Previous photos">←</button><button type="button" id="railNext" aria-label="Next photos">→</button></div></div>
-    <div id="buzzPanel" hidden>
-    <div class="cases-head rv"><h3>Brands we grow <em class="s">on social.</em></h3><p>Social media work by AT BUZZ, from content calendars to full Instagram identities. Tap a case to see it larger.</p></div>
+    <div class="rail-nav" id="railNav"><span class="hint">Scroll or swipe · tap a post to enlarge and open it on Instagram</span><div><button type="button" id="railPrev" aria-label="Previous photos">←</button><button type="button" id="railNext" aria-label="Next photos">→</button></div></div>
+    <div id="buzzPanel" style="margin-top:48px">
+    <div class="cases-head rv"><h3>Brands we grow <em class="s">on social.</em></h3><p>AT BUZZ social media work, from content calendars to full Instagram identities. Tap a case to see it larger.</p></div>
     <div class="cases" id="cases">
       <button class="case rv"><div class="ci"><img src="assets/case-haldirams.jpg" alt="Haldiram's social media work" loading="lazy"></div><div class="cb"><div><small>FMCG</small><b>Haldiram's</b></div><span class="ext">↗</span></div></button>
       <button class="case rv" style="transition-delay:.06s"><div class="ci"><img src="assets/case-wow.jpg" alt="WOW Skin Science social media work" loading="lazy"></div><div class="cb"><div><small>Skincare</small><b>WOW Skin Science</b></div><span class="ext">↗</span></div></button>
@@ -641,96 +623,103 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   </div>
 </section>
 
-<section id="about" style="padding-top:0">
+<section id="ideas" style="padding-top:0">
   <div class="wrap">
-    <span class="sec-num rv">04 — WHO WE ARE</span>
-    <div class="vision">
-      <div class="rv"><p class="label">VISION</p><p class="big lightup">To build India's most reliable integrated creative and marketing ecosystem, where strategy, execution and technology scale together.</p></div>
-      <div class="rv"><p class="label">PURPOSE</p><p class="big lightup">To operate as a horizontally integrated group delivering consistent, measurable brand growth across markets, cities and platforms.</p></div>
+    <div class="sec-head rv">
+      <div><span class="sec-num">03 — IDEAS</span><h2>How we <em class="s">think.</em></h2></div>
+      <p>Takes on marketing from the AT BUZZ team, posted every week. Tap one to read it on Instagram.</p>
     </div>
-    <div class="values">
-      <div class="value rv"><span class="n">01</span><h3>Process</h3><p>over personality</p></div>
-      <div class="value rv" style="transition-delay:.08s"><span class="n">02</span><h3>Accountability</h3><p>through ownership</p></div>
-      <div class="value rv" style="transition-delay:.16s"><span class="n">03</span><h3>Consistency</h3><p>at scale</p></div>
-      <div class="value rv" style="transition-delay:.24s"><span class="n">04</span><h3>Growth</h3><p>driven by systems, not chaos</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap edge">
-    <div class="edge-img rv"><img src="assets/vision.jpg" alt="" loading="lazy"></div>
-    <div class="rv">
-      <p class="eyebrow" style="margin-bottom:20px">Our edge</p>
-      <ol>
-        <li>SOP-driven execution across cities</li>
-        <li>Internal SLAs replacing informal dependencies</li>
-        <li>Integrated pillars under one leadership system</li>
-        <li>Expansion triggered by stability, not ambition</li>
-      </ol>
-      <p class="eyebrow" style="margin-top:38px">Industries served</p>
-      <div class="chips"><span>Fashion</span><span>Lifestyle</span><span>FMCG</span><span>Startups</span><span>Government</span><span>Enterprise</span></div>
+    <div class="ig-grid ideas">
+      <a class="ig-card rv" href="https://www.instagram.com/p/DQ_t4RLk5Sb/" target="_blank" rel="noopener"><img src="assets/ig/idea-ai.jpg" alt="Integrating intelligence: AI in marketing" loading="lazy"><span class="cap"><small>AT BUZZ</small>Integrating intelligence: AI in marketing</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/DRlr5mfE2n2/" target="_blank" rel="noopener"><img src="assets/ig/idea-commitment.jpg" alt="Your marketing plan has commitment issues" loading="lazy"><span class="cap"><small>AT BUZZ</small>Your marketing plan has commitment issues</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/DQ6l55LE1Kc/" target="_blank" rel="noopener"><img src="assets/ig/idea-deck.jpg" alt="“Can you send the deck in 5 minutes?”" loading="lazy"><span class="cap"><small>AT BUZZ</small>“Can you send the deck in 5 minutes?”</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/DPd1bXak9XB/" target="_blank" rel="noopener"><img src="assets/ig/idea-growth.jpg" alt="Brand growth hitting a wall?" loading="lazy"><span class="cap"><small>AT BUZZ</small>Brand growth hitting a wall?</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/DP1J9QZE0Fi/" target="_blank" rel="noopener"><img src="assets/ig/idea-diwali.jpg" alt="The Diwali playbook" loading="lazy"><span class="cap"><small>AT BUZZ</small>The Diwali playbook</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/DP8za7nE8nK/" target="_blank" rel="noopener"><img src="assets/ig/idea-recall.jpg" alt="Mini recall scorecard" loading="lazy"><span class="cap"><small>AT BUZZ</small>Mini recall scorecard</span></a>
     </div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="sec-num">05 — NEWS</span><h2>Latest <em class="s">stories.</em></h2></div><p>New partnerships and work fresh off the studio floor.</p></div>
+    <div class="sec-head rv"><div><span class="sec-num">04 — ON STAGE &amp; NEWS</span><h2>Out <em class="s">in the room.</em></h2></div><p>Talks, workshops and new partnerships.</p></div>
     <article class="story rv">
       <div class="img"><img src="assets/story.jpg" alt="Press coverage of the Baidyanath and Atraski partnership" loading="lazy"></div>
       <div>
         <span class="pill">NEW BUSINESS</span>
         <h3>Baidyanath partners with Atraski to expand its digital presence</h3>
         <p>The alliance focuses on product marketing — showcasing the brand's diverse portfolio while crafting narratives that resonate across age groups.</p>
-        <a href="#" class="btn">Read the story <span class="arr">→</span></a>
       </div>
     </article>
+    <div class="talks">
+      <a class="talk rv" href="https://www.instagram.com/p/DRerSomkgf2/" target="_blank" rel="noopener"><div class="ti"><img src="assets/ig/talk-symbiosis.jpg" alt="Symbiosis University, Indore" loading="lazy"></div><div class="tb"><small>On stage</small><b>Symbiosis University, Indore</b><span>Founder Anish Dhar as guest speaker: a roadmap to becoming a digital entrepreneur.</span></div></a>
+      <a class="talk rv" href="https://www.instagram.com/p/DR7ypMYArZz/" target="_blank" rel="noopener"><div class="ti"><img src="assets/ig/talk-oxford.jpg" alt="Oxford Bookstore session" loading="lazy"></div><div class="tb"><small>On stage</small><b>Oxford Bookstore session</b><span>A conversation with students and creators on building brands.</span></div></a>
+      <a class="talk rv" href="https://www.instagram.com/p/DRkjTV2gvN0/" target="_blank" rel="noopener"><div class="ti"><img src="assets/ig/talk-creator.jpg" alt="Creator session" loading="lazy"></div><div class="tb"><small>On stage</small><b>Creator session</b><span>Sharing what works on social today with a room full of marketers.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="life" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="sec-num">05 — LIFE AT ATRASKI</span><h2>The people <em class="s">behind it.</em></h2></div>
+      <p>Festivals, team days and the everyday in our Delhi and Kolkata offices.</p>
+    </div>
+    <div class="ig-grid life">
+      <a class="ig-card rv wide" href="https://www.instagram.com/p/DP8n_ZSEpdq/" target="_blank" rel="noopener"><img src="assets/ig/life-build.jpg" alt="The Build Something wall" loading="lazy"><span class="cap"><small>Life at Atraski</small>The Build Something wall</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/reel/DdRQhhtTR66/" target="_blank" rel="noopener"><img src="assets/ig/life-ganpati.jpg" alt="Ganpati, office edition" loading="lazy"><span class="reel" aria-hidden="true">▶</span><span class="cap"><small>Life at Atraski</small>Ganpati, office edition</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/reel/DN3ZJjaZoxu/" target="_blank" rel="noopener"><img src="assets/ig/life-festive.jpg" alt="Festive day" loading="lazy"><span class="reel" aria-hidden="true">▶</span><span class="cap"><small>Life at Atraski</small>Festive day</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/Dd6YVtvkz23/" target="_blank" rel="noopener"><img src="assets/ig/life-team-bottles.jpg" alt="Team day out" loading="lazy"><span class="cap"><small>Life at Atraski</small>Team day out</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/DVnbIYekqov/" target="_blank" rel="noopener"><img src="assets/ig/life-womens-day.jpg" alt="Women’s Day" loading="lazy"><span class="cap"><small>Life at Atraski</small>Women’s Day</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/reel/Df7Qf0uOLxl/" target="_blank" rel="noopener"><img src="assets/ig/life-mens-day.jpg" alt="Men’s Day" loading="lazy"><span class="reel" aria-hidden="true">▶</span><span class="cap"><small>Life at Atraski</small>Men’s Day</span></a>
+      <a class="ig-card rv" href="https://www.instagram.com/p/DPA7_QRksHQ/" target="_blank" rel="noopener"><img src="assets/ig/life-team.jpg" alt="The team" loading="lazy"><span class="cap"><small>Life at Atraski</small>The team</span></a>
+    </div>
+    <div class="handles rv"><a href="https://www.instagram.com/atraskiinspiringindia/" target="_blank" rel="noopener">@atraskiinspiringindia ↗</a><a href="https://www.instagram.com/atbuzzofficial/" target="_blank" rel="noopener">@atbuzzofficial ↗</a><a href="https://www.instagram.com/atraskistudios/" target="_blank" rel="noopener">@atraskistudios ↗</a><a href="https://www.instagram.com/atraskievents/" target="_blank" rel="noopener">@atraskievents ↗</a><a href="https://www.instagram.com/atraskifashion/" target="_blank" rel="noopener">@atraskifashion ↗</a></div>
   </div>
 </section>
 
 <section id="offices" style="padding-top:0">
   <div class="wrap cities">
     <div class="rv">
-      <span class="sec-num">06 — OFFICES</span>
+      <span class="sec-num">06 — OFFICES</span><h2 style="font-size:var(--fs-h2);margin-bottom:28px">Four cities, <em class="s">one team.</em></h2>
       <ul class="city-list">
-        <li><strong>Delhi</strong><em>Core execution hub</em></li>
-        <li><strong>Kolkata</strong><em>Core execution hub</em></li>
-        <li><strong>Mumbai</strong><em>Strategic expansion</em></li>
-        <li class="soon"><strong>Bangalore</strong><em>Coming next</em></li>
+        <li><strong>Delhi</strong><em>AT BUZZ · Studios</em></li>
+        <li><strong>Kolkata</strong><em>AT BUZZ · Events</em></li>
+        <li><strong>Mumbai</strong><em>Fashion · Shoots</em></li>
+        <li><strong>Bangalore</strong><em>AT BUZZ</em></li>
       </ul>
-      <p class="muted" style="margin-top:26px;max-width:500px">A centralised execution model anchored in Delhi and Kolkata. New cities grow on a seed-lead model — supported by stable core teams until local work justifies scale.</p>
+      <p class="muted" style="margin-top:26px;max-width:500px">Teams in Delhi and Kolkata run the day-to-day, with crews in Mumbai and Bangalore for clients, shoots and events.</p>
     </div>
     <div class="photo rv">
-      <img src="assets/office.jpg" alt="Atraski office" loading="lazy">
-      <div class="badge"><b>Studio of creativity</b>Spaces built for collaboration, with 70+ experts under one roof.</div>
+      <img src="assets/ig/life-team-bottles.jpg" alt="The Atraski team in the office" loading="lazy">
+      <div class="badge"><b>Studio of creativity</b>Where the reels, shoots and campaigns get made.</div>
     </div>
   </div>
 </section>
 
 <section id="careers" style="padding-top:0">
-  <div class="wrap"><div class="team rv"><img src="assets/office-wall.jpg" width="1400" height="460" alt="The Build Something wall and workspace at the Atraski office" loading="lazy"><div class="badge"><b>Build something.</b>Where the work happens, across our Delhi and Kolkata offices.</div></div></div>
+  <div class="wrap"><div class="team rv"><img src="assets/office-wall.jpg" width="1400" height="460" alt="The Build Something wall and workspace at the Atraski office" loading="lazy"><div class="badge"><b>Build something.</b>Where the work happens, across our offices.</div></div></div>
   <div class="wrap careers">
     <div class="rv">
       <span class="sec-num">07 — CAREERS</span>
-      <h2>Growth paths within a <em class="s">scaled system.</em></h2>
+      <h2>AT BUZZ is <em class="s">expanding.</em></h2>
       <div class="culture">
-        <div><b>Ownership &amp; accountability</b><span>Clear mandates, defined responsibilities, measurable outcomes.</span></div>
-        <div><b>Structured cross-pillar collaboration</b><span>Interconnected workflows with defined hand-offs.</span></div>
-        <div><b>Merit-driven leadership</b><span>Specialisation, leadership tracks and multi-city exposure.</span></div>
+        <div><b>Passion for storytelling</b><span>Through visuals, motion or social — show us the work you are proud of.</span></div>
+        <div><b>Real brands, every day</b><span>Shoots, reels, campaigns and events for clients across India.</span></div>
+        <div><b>Grow across the group</b><span>Work with BUZZ, Studios, Events and Fashion teams.</span></div>
       </div>
       <a href="https://atraski.com/careers#all-jobs" class="btn fill magnetic" target="_blank" rel="noopener">View open positions <span class="arr">→</span></a>
       <p class="warn">Beware of job scams. ATRASKI never charges or accepts any amount or security deposit from job seekers.</p>
     </div>
     <div class="acc rv">
-      <details open><summary><div><h3>Strategy &amp; Growth</h3><small>AT BUZZ</small></div><span class="plus">+</span></summary>
-        <ul><li>Brand Strategy</li><li>Performance</li><li>Client Growth</li><li class="hiring">Social Media Manager</li><li class="hiring">Brand Strategist</li><li class="hiring">Influencer Marketing Executive</li><li class="hiring">Performance Marketing Associate</li></ul></details>
-      <details><summary><div><h3>Content &amp; Production</h3><small>STUDIOS</small></div><span class="plus">+</span></summary>
-        <ul><li>Creative Direction</li><li>Production</li><li>Post-Production</li></ul></details>
-      <details><summary><div><h3>Experiences &amp; Execution</h3><small>LIVE</small></div><span class="plus">+</span></summary>
-        <ul><li>Event Strategy</li><li>Vendor Operations</li><li>Activation Delivery</li><li class="hiring">Event Producer</li><li class="hiring">Client Servicing Lead</li><li class="hiring">Ground Activation Manager</li></ul></details>
-      <details><summary><div><h3>Technology &amp; Platforms</h3><small>ATT</small></div><span class="plus">+</span></summary>
-        <ul><li>UI/UX</li><li>Development</li><li>Platform Management</li></ul></details>
+      <details open><summary><div><h3>Social &amp; Performance</h3><small>AT BUZZ</small></div><span class="plus">+</span></summary>
+        <ul><li class="hiring">Motion Graphic Designer</li><li class="hiring">Social Media Manager</li><li>Performance Marketing</li><li>Influencer Marketing</li><li>Client Servicing</li></ul></details>
+      <details><summary><div><h3>Shoots &amp; Films</h3><small>ATRASKI STUDIOS</small></div><span class="plus">+</span></summary>
+        <ul><li>Photography</li><li>Videography</li><li>Editing</li><li>Styling</li></ul></details>
+      <details><summary><div><h3>Corporate Events</h3><small>ATRASKI EVENTS</small></div><span class="plus">+</span></summary>
+        <ul><li>Event Production</li><li>Client Servicing</li><li>Vendor Operations</li></ul></details>
+      <details><summary><div><h3>Faces &amp; Runway</h3><small>ATRASKI FASHION</small></div><span class="plus">+</span></summary>
+        <ul><li>Model Roster</li><li>Show Production</li><li>Grooming</li></ul></details>
       <details><summary><div><h3>Central Functions</h3><small>OPERATIONS · FINANCE · TALENT · SALES</small></div><span class="plus">+</span></summary>
         <ul><li>Operations</li><li>Finance</li><li>Talent</li><li>Sales</li></ul></details>
       <p class="muted" style="font-size:13px;margin-top:16px"><span style="color:var(--accent)">●</span> Currently hiring</p>
@@ -754,14 +743,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   <div class="wrap">
     <div class="foot">
       <div><a href="#top" class="logo"><img src="assets/logo-atraski.png" alt="Atraski — Inspiring India"></a>
-        <p>Atraski is an integrated creative and marketing services group serving brands across growth, content, technology and experiential execution — through AT BUZZ, Studios, Live and ATT.</p></div>
+        <p>Atraski — Inspiring India. Social media and performance marketing, shoots and films, corporate events and fashion talent, through AT BUZZ, Atraski Studios, Atraski Events and Atraski Fashion.</p></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:communications@atraski.com">communications@atraski.com</a></li><li><a href="mailto:business@atraski.com">business@atraski.com</a></li></ul></div>
-      <div><h4>Our brands</h4><ul><li><a href="https://atbuzz.in/" target="_blank" rel="noopener">AT BUZZ ↗</a></li><li><a href="https://atraskievents.in/" target="_blank" rel="noopener">ATRASKI EVENTS ↗</a></li><li><a href="https://atraskifashion.in/" target="_blank" rel="noopener">ATRASKI FASHION ↗</a></li><li><a href="#pillars" data-pillar="1">ATRASKI STUDIOS</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/atraskiinspiringindia/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/atraskiofficial/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Atraski/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div><h4>Our brands</h4><ul><li><a href="https://atbuzz.in/" target="_blank" rel="noopener">AT BUZZ ↗</a></li><li><a href="https://atraskievents.in/" target="_blank" rel="noopener">ATRASKI EVENTS ↗</a></li><li><a href="https://atraskifashion.in/" target="_blank" rel="noopener">ATRASKI FASHION ↗</a></li><li><a href="https://www.instagram.com/atraskistudios/" target="_blank" rel="noopener">ATRASKI STUDIOS ↗</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/atraskiinspiringindia/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.instagram.com/atbuzzofficial/" target="_blank" rel="noopener">AT BUZZ on Instagram</a></li><li><a href="https://www.linkedin.com/company/atraskiofficial/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Atraski/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="giant rv"><img src="assets/logo-atraski.png" alt="" loading="lazy"></div>
     <div class="foot-bottom">
-      <span>© 2025 Atraski. All rights reserved.</span>
+      <span>© 2026 Atraski. All rights reserved.</span>
       <div class="legal"><a href="https://atraski.com/privacy-policy">Privacy</a><a href="https://atraski.com/terms-of-service">Terms</a><a href="https://atraski.com/payment-policy">Payments</a><a href="https://atraski.com/cookie-policy">Cookies</a><a href="https://atraski.com/refund-policy">Refunds</a></div>
     </div>
   </div>
@@ -777,10 +766,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
     <div class="pimg"><img id="pImg" alt=""><span class="tag" id="pTag"></span></div>
     <div class="pc">
       <div><p class="k" id="pNum"></p><h3 id="pTitle"></h3></div>
-      <div><p class="k">Mandate</p><p id="pMandate"></p></div>
-      <div><p class="k">Role in the group</p><p id="pRole" class="muted"></p></div>
+      <div><p class="k">What it is</p><p id="pMandate"></p></div>
+      <div><p class="k">Find us</p><div class="links" id="pLinks"></div></div>
       <div><p class="k">What we do</p><div class="svc" id="pSvc"></div></div>
-      <div class="acts"><button class="btn fill" id="pEnq">Discuss a project <span class="arr">→</span></button><div class="pnav"><button id="pPrev" aria-label="Previous pillar">←</button><button id="pNext" aria-label="Next pillar">→</button></div></div>
+      <div class="acts"><button class="btn fill" id="pEnq">Discuss a project <span class="arr">→</span></button><div class="pnav"><button id="pPrev" aria-label="Previous brand">←</button><button id="pNext" aria-label="Next brand">→</button></div></div>
     </div>
   </div>
 </div>
@@ -800,10 +789,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       </div>
       <div><p class="k" style="font:700 13px var(--body);color:var(--muted);margin-bottom:8px">What do you need?</p>
         <div class="opts" id="eOpts">
-          <label><input type="checkbox" name="svc" value="Strategy & Growth"><span>Strategy &amp; Growth</span></label>
-          <label><input type="checkbox" name="svc" value="Studios — content & production"><span>Content &amp; Production</span></label>
-          <label><input type="checkbox" name="svc" value="Live — events & activations"><span>Events &amp; Activations</span></label>
-          <label><input type="checkbox" name="svc" value="ATT — technology & platforms"><span>Technology</span></label>
+          <label><input type="checkbox" name="svc" value="AT BUZZ — social & performance"><span>Social &amp; Performance</span></label>
+          <label><input type="checkbox" name="svc" value="Studios — shoots & films"><span>Shoots &amp; Films</span></label>
+          <label><input type="checkbox" name="svc" value="Events — corporate events"><span>Events</span></label>
+          <label><input type="checkbox" name="svc" value="Fashion — models & shows"><span>Models &amp; Shows</span></label>
           <label><input type="checkbox" name="svc" value="Not sure yet"><span>Not sure yet</span></label>
         </div>
       </div>
@@ -816,7 +805,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 <!-- Lightbox -->
 <div class="modal" id="lModal" role="dialog" aria-modal="true" aria-label="Enlarged image">
   <div class="scrim" data-close></div>
-  <div class="box lbox"><button class="x" data-close aria-label="Close">✕</button><img id="lImg" alt=""><div class="lbar"><button id="lPrev" aria-label="Previous image">←</button><span><b id="lCap"></b><span id="lCount"></span></span><button id="lNext" aria-label="Next image">→</button></div></div>
+  <div class="box lbox"><button class="x" data-close aria-label="Close">✕</button><img id="lImg" alt=""><div class="lbar"><button id="lPrev" aria-label="Previous image">←</button><span><b id="lCap"></b><span id="lCount"></span><a id="lIg" href="#" target="_blank" rel="noopener" hidden>Instagram ↗</a></span><button id="lNext" aria-label="Next image">→</button></div></div>
 </div>
 
 <script>
@@ -849,7 +838,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 
   // hero
   const imgs=$$('#heroBg video'), hcap=$('#heroCap'), tabs=$$('#heroTabs button'), rot=$('#rotator');
-  const words=['growth','content','moments','platforms'], colors=['#ec2f8b','#ff8a3d','#8b6bff','#2ec4a6'];
+  const words=['buzz','content','moments','faces'], colors=['#ec2f8b','#ff8a3d','#8b6bff','#2ec4a6'];
   let cur=0,timer;
   const show=(i,first)=>{
     cur=i; imgs.forEach((im,k)=>{im.classList.toggle('on',k===i); if(k!==i) im.pause()});
@@ -883,27 +872,27 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 
   // pillars + pop-up
   const P=[
-    {c:'var(--c1)',tag:'AT BUZZ',t:'Strategy &amp; <em class="s">Growth</em>',img:'assets/pillar-strategy.jpg',svc:'Strategy & Growth',
-     m:'Owns brand strategy, performance marketing and growth roadmaps — accountable for measurable outcomes.',
-     r:'Acts as the strategic brain, defining direction, KPIs and briefs for Studios, ATT and Live.',
-     s:['Brand strategy','Performance marketing','Growth roadmaps','Social media','Influencer marketing','Client growth']},
-    {c:'var(--c2)',tag:'STUDIOS',t:'Content &amp; <em class="s">Visual</em>',img:'assets/shoot-jheeni.jpg',svc:'Studios — content & production',
-     m:'A high-end content house delivering photography, films and production assets aligned to strategic intent and platform requirements.',
-     r:'Turns strategy into premium content that is built for each platform.',
-     s:['Photography','Films','Creative direction','Production','Post-production']},
-    {c:'var(--c3)',tag:'LIVE',t:'Experiences &amp; <em class="s">Activations</em>',img:'assets/pillar-live.jpg',svc:'Live — events & activations',
-     m:'Designs and executes large-scale brand experiences, corporate events and immersive activations.',
-     r:'Delivers with SOP-led precision, backed by standardised vendor SOPs, budget controls and execution checklists.',
-     s:['Brand experiences','Corporate events','Immersive activations','3D design & fabrication','Vendor operations']},
-    {c:'var(--c4)',tag:'ATT',t:'Technology <em class="s">Transformations</em>',img:'assets/pillar-tech.jpg',svc:'ATT — technology & platforms',
-     m:'Atraski\'s dedicated technology vertical, building and maintaining the digital systems that enable scalable execution.',
-     r:'Builds the platforms and infrastructure every pillar runs on.',
-     s:['UI/UX','Development','Platform management','Digital infrastructure']}
+    {c:'var(--c1)',tag:'AT BUZZ',t:'Social &amp; <em class="s">Performance</em>',img:'assets/ig/bz-light.jpg',svc:'AT BUZZ — social & performance',
+     m:'Our marketing vertical, blending creativity into strategy: social media, performance marketing and influencer campaigns.',
+     l:[['@atbuzzofficial','https://www.instagram.com/atbuzzofficial/'],['atbuzz.in','https://atbuzz.in/']],
+     s:['Social media management','Performance marketing','Influencer campaigns','Content calendars','Reels','Street marketing']},
+    {c:'var(--c2)',tag:'STUDIOS',t:'Shoots &amp; <em class="s">Films</em>',img:'assets/ig/st-beauty-trio.jpg',svc:'Studios — shoots & films',
+     m:'Our in-house production team for product, model and campaign shoots, reels and brand films.',
+     l:[['@atraskistudios','https://www.instagram.com/atraskistudios/']],
+     s:['Product shoots','Model shoots','Campaign shoots','Reels','Brand films','Behind the scenes']},
+    {c:'var(--c3)',tag:'EVENTS',t:'Corporate <em class="s">Events</em>',img:'assets/ig/ev-welspun.jpg',svc:'Events — corporate events',
+     m:'Annual meets, award nights, anniversaries and launches for brands like Welspun, TE Connectivity, MACO and Tata Metaliks.',
+     l:[['@atraskievents','https://www.instagram.com/atraskievents/'],['atraskievents.in','https://atraskievents.in/']],
+     s:['Annual meets','Award nights','Anniversaries','Launches','Stage design','Activations']},
+    {c:'var(--c4)',tag:'FASHION',t:'Faces &amp; <em class="s">Runway</em>',img:'assets/ig/fa-runway-1.jpg',svc:'Fashion — models & shows',
+     m:'Faces that define the runway: a model roster for shows, brand shoots and campaigns.',
+     l:[['@atraskifashion','https://www.instagram.com/atraskifashion/'],['atraskifashion.in','https://atraskifashion.in/']],
+     s:['Model roster','Runway shows','Brand shoots','Campaigns','Grooming']}
   ];
   const pM=$('#pModal'); let pi=0;
   const openP=i=>{pi=i;const d=P[i];
     $('#pBox').style.setProperty('--c',d.c); $('#pImg').src=d.img; $('#pTag').textContent=d.tag;
-    $('#pNum').textContent=`0${i+1} / 04`; $('#pTitle').innerHTML=d.t; $('#pMandate').textContent=d.m; $('#pRole').textContent=d.r;
+    $('#pNum').textContent=`0${i+1} / 04`; $('#pTitle').innerHTML=d.t; $('#pMandate').textContent=d.m; $('#pLinks').innerHTML=d.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
     $('#pSvc').innerHTML=d.s.map((x,k)=>`<span style="animation-delay:${.15+k*.05}s">${x}</span>`).join('');
     if(!pM.classList.contains('open')) openM(pM); else {const s=$('#pSvc');s.style.display='none';void s.offsetWidth;s.style.display=''}
   };
@@ -929,43 +918,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
     setTimeout(()=>closeM(eM),400);
   });
 
-  // client logos (from the deck's client page), trimmed and centred: assets/clients/<slug>.png
-  const logos=[['tata','Tata'],['bmw','BMW'],['uber','Uber'],['air-india','Air India'],['swiggy-instamart','Swiggy Instamart'],['itc','ITC'],['lt','L&T'],['pantaloons','Pantaloons'],['westside','Westside'],['ducati','Ducati'],['hero','Hero'],['hero-electric','Hero Electric'],['times-of-india','The Times of India'],['the-telegraph','The Telegraph'],['hoichoi','Hoichoi'],['barbeque-nation','Barbeque Nation'],['dalmia-cement','Dalmia Bharat Cement'],['kelvinator','Kelvinator'],['baidyanath','Baidyanath'],['okinawa','Okinawa'],['amri','AMRI Hospitals'],['bonn','Bonn'],['dy-patil','DY Patil Vidyapeeth'],['tong-garden','Tong Garden'],['mr-munchies','Mr. Munchies'],['gytree','Gytree'],['jungle-harvest','Jungle Harvest'],['chamria','Chamria'],['klikk','Klikk'],['ats-elgi','ATS Elgi'],['switch','Switch'],['mother-sparsh','Mother Sparsh'],['aao-nxt','AAO NXT'],['praxis','Praxis Business School'],['dmt','DMT'],['healthtech','National HealthTech Conclave'],['jewelbox','Jewelbox'],['de-asia','de.asia group'],['sereko','Sereko'],['mog-asun','Mog Asun'],['asind-studio','Asind Studio'],['gco','GCO'],['tc','TC'],['est-1999','Est. 1999'],['bath-alchemy','Bath Alchemy'],['laado','Laado'],['alltogether','Alltogether'],['bumchiq','Bumchiq'],['nutra','Nutra Supplements'],['dcorasia','Dcorasia'],['mimi-crunch','Mimi Crunch'],['addoxy','Addoxy'],['aruvo','Aruvo'],['bel-aire','Bel-Aire'],['5-minutes','5 Minutes'],['client-z','Client'],['s-brand','S'],['kaant-foods','Kaant Foods'],['xpert','Xpert'],['chakki-co','The Chakki Co.'],['yogleela','Yogleela'],['kbm','KBM Spices'],['paradox-museum','Paradox Museum'],['chisel','Chisel'],['yuana','Yuana Aroma'],['breads-moulds','Breads and Moulds'],['samay','Samay'],['amiora','Amiora Diamonds'],['ekotique','Ekotique Deco'],['b-brand','b'],['vinora','Vinora'],['foodforia','Foodforia'],['golden-dine','Golden Dine'],['gohilwad-titans','Gohilwad Titans'],['vit-chic','Vit & Chic'],['avam','Avam Essentials'],['karma','Karma Primary Healthcare'],['kofihaus','Kofihaus'],['rani-furniture','Rani Furniture'],['cvlay','Cvlay']];
-  const fill=(el,list)=>{const h=list.map(([f,n])=>`<i><img src="assets/clients/${f}.png" width="400" height="200" alt="${n}" decoding="async"></i>`).join('');el.innerHTML=h+h};
-  fill($('#clientsA'),logos.filter((_,i)=>i%2===0)); fill($('#clientsB'),logos.filter((_,i)=>i%2===1));
-  $$('.clients img').forEach(img=>img.addEventListener('error',()=>img.parentElement.classList.add('gone')));
 
   // reveal
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   $$('.rv').forEach(el=>io.observe(el));
 
-  // counters
-  const co=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return; co.unobserve(e.target);
-    const el=e.target,to=+el.dataset.count,t0=performance.now(),d=reduce?0:1800;
-    const tick=t=>{const p=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(tick)};
-    requestAnimationFrame(tick);
-  }),{threshold:.6});
-  $$('[data-count]').forEach(el=>co.observe(el));
-
-  // vision word light-up
-  const hl=['reliable','integrated','scale','measurable','growth'];
-  const blocks=$$('.lightup').map(m=>{
-    m.innerHTML=m.textContent.split(' ').map(w=>`<span class="w${hl.some(h=>w.toLowerCase().startsWith(h))?' hl':''}">${w}</span>`).join(' ');
-    return [m,[...m.querySelectorAll('.w')]];
-  });
-  const lightUp=()=>blocks.forEach(([m,ws])=>{
-    const r=m.getBoundingClientRect(), p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.25)));
-    const n=reduce?ws.length:Math.round(p*ws.length);
-    ws.forEach((w,i)=>w.classList.toggle('lit',i<n));
-  });
-  addEventListener('scroll',lightUp,{passive:true}); lightUp();
 
   // lightbox
   const lM=$('#lModal'), gb=$$('#gallery button'), cb=$$('#cases .case'); let li=0, set=gb;
   const vis=()=>set===gb?gb.filter(b=>!b.classList.contains('off')):set;
   const capOf=b=>b.querySelector('.cap')?b.querySelector('.cap').textContent:b.querySelector('b').textContent+' · '+b.querySelector('small').textContent;
-  const showL=k=>{const v=vis();li=(k+v.length)%v.length;const b=v[li],i=b.querySelector('img'),L=$('#lImg');
+  const showL=k=>{const v=vis();li=(k+v.length)%v.length;const b=v[li],i=b.querySelector('img'),L=$('#lImg'),G=$('#lIg');G.hidden=!b.dataset.ig;if(b.dataset.ig)G.href=b.dataset.ig;
     L.style.opacity=0;setTimeout(()=>{L.src=i.src;L.alt=i.alt;L.style.opacity=1},120);
     $('#lCap').textContent=capOf(b);$('#lCount').textContent=`${li+1} / ${v.length}`};
   gb.forEach(b=>b.onclick=()=>{set=gb;showL(vis().indexOf(b));openM(lM)});
@@ -976,28 +939,26 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   lM.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showL(li+(d<0?1:-1));tx=null});
   const fb=$$('#filters button'), gal=$('#gallery'), buzz=$('#buzzPanel'), wi=$('#workIntro'), wm=$('#workMore');
   const T={
-    studios:{t:'Atraski Studios: product, model and campaign shoots across beauty, food, fashion and interiors, shot and styled in-house.',l:'Explore Studios →',h:'#pillars',p:'1'},
-    fashion:{t:'Atraski Fashion: model sourcing, grooming and production for fashion labels, with presence in 22 cities.',l:'atraskifashion.in ↗',h:'https://atraskifashion.in/'},
-    events:{t:'Atraski Events: award ceremonies, conferences, anniversaries and live shows, from concept and 3D design to fabrication.',l:'atraskievents.in ↗',h:'https://atraskievents.in/'},
-    buzz:{t:'AT BUZZ: social media work, from content calendars to full Instagram identities.',l:'atbuzz.in ↗',h:'https://atbuzz.in/'}
+    buzz:{t:'AT BUZZ: social media, performance and influencer work for our clients.',l:'@atbuzzofficial ↗',h:'https://www.instagram.com/atbuzzofficial/'},
+    studios:{t:'Atraski Studios: product, model and campaign shoots, reels and films, shot in-house.',l:'@atraskistudios ↗',h:'https://www.instagram.com/atraskistudios/'},
+    events:{t:'Atraski Events: annual meets, award nights, anniversaries and launches.',l:'@atraskievents ↗',h:'https://www.instagram.com/atraskievents/'},
+    fashion:{t:'Atraski Fashion: model roster, runway shows, brand shoots and campaigns.',l:'@atraskifashion ↗',h:'https://www.instagram.com/atraskifashion/'}
   };
-  fb.forEach(f=>{const n=f.dataset.f==='buzz'?cb.length:gb.filter(b=>b.dataset.cat===f.dataset.f).length;f.insertAdjacentHTML('beforeend',`<sup>${n}</sup>`);
+  fb.forEach(f=>{const n=gb.filter(b=>b.dataset.cat===f.dataset.f).length;f.insertAdjacentHTML('beforeend',`<sup>${n}</sup>`);
     f.onclick=()=>{const k=f.dataset.f,d=T[k];fb.forEach(x=>x.classList.toggle('on',x===f));
       wi.textContent=d.t;wm.textContent=d.l;wm.href=d.h;
-      if(d.p){wm.dataset.wp=d.p;wm.removeAttribute('target')}else{delete wm.dataset.wp;wm.target='_blank';wm.rel='noopener'}
-      gal.hidden=k==='buzz';buzz.hidden=k!=='buzz';
+      buzz.hidden=k!=='buzz';
       gb.forEach(b=>{const on=b.dataset.cat===k;b.classList.toggle('off',!on)});
-      (k==='buzz'?cb:gb.filter(b=>!b.classList.contains('off'))).forEach(el=>el.classList.add('in'));lay()}});
+      gb.filter(b=>!b.classList.contains('off')).forEach(el=>el.classList.add('in'));lay()}});
   // film strip: each photo keeps its own shape; arrows page through it
   const rn=$('#railNav'), rp=$('#railPrev'), rx=$('#railNext');
   gb.forEach(b=>{const i=b.querySelector('img');b.style.setProperty('--ar',(+i.getAttribute('width'))/(+i.getAttribute('height')))});
   const arrows=()=>{rp.disabled=gal.scrollLeft<8;rx.disabled=gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-8};
-  function lay(){const k=$('#filters .on').dataset.f;gal.classList.toggle('land',k==='events');rn.hidden=k==='buzz';gal.scrollLeft=0;arrows()}
+  function lay(){const k=$('#filters .on').dataset.f;gal.classList.toggle('land',k==='events');gal.scrollLeft=0;arrows()}
   rp.onclick=()=>gal.scrollBy({left:-gal.clientWidth*.8,behavior:'smooth'});
   rx.onclick=()=>gal.scrollBy({left:gal.clientWidth*.8,behavior:'smooth'});
   gal.addEventListener('scroll',arrows,{passive:true}); addEventListener('resize',arrows);
-  lay();
-  wm.addEventListener('click',e=>{if(wm.dataset.wp){e.preventDefault();openP(+wm.dataset.wp)}});
+  fb[0].onclick();
 
   // pointer effects
   if(fine && !reduce){
@@ -1008,7 +969,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
     const hov=(sel,label)=>$$(sel).forEach(el=>{el.addEventListener('mouseenter',()=>{ct.textContent=label;cur$.classList.add('big')});el.addEventListener('mouseleave',()=>cur$.classList.remove('big'))});
     const hero=$('#top');
     hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
-    hov('.vert','OPEN'); hov('#gallery button','VIEW'); hov('#cases .case','VIEW'); hov('.brand','VISIT'); hov('.story','READ');
+    hov('.vert','OPEN'); hov('#gallery button','VIEW'); hov('#cases .case','VIEW'); hov('.ig-card','OPEN'); hov('.talk','OPEN');
     $$('.magnetic').forEach(b=>{
       b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
       b.addEventListener('mouseleave',()=>b.style.transform='');
