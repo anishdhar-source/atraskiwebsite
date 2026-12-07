@@ -468,6 +468,28 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 .res .who{font-size:13px;color:var(--muted)}
 .res .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;font-weight:700}
 .res:hover .ext{background:var(--c);border-color:var(--c);color:#0b0b0d;transform:rotate(45deg)}
+.results.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.results.two{grid-template-columns:1fr}}
+button.res{font:inherit;color:inherit;text-align:left;cursor:pointer}
+/* ATT embed */
+.browser{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);overflow:hidden;background:var(--bg2);box-shadow:0 50px 90px -50px rgba(46,196,166,.55)}
+.browser .bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.browser .dots{display:flex;gap:6px}.browser .dots i{width:11px;height:11px;border-radius:50%;background:#3a3a40}
+.browser .url{flex:1;min-width:0;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:6px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser .bar a{font-weight:700;font-size:14px;color:var(--c4);white-space:nowrap}
+.browser iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:#fff}
+@media (max-width:700px){.browser iframe{height:70vh}}
+.att-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:860px){.att-points{grid-template-columns:1fr}}
+.att-points div{border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--bg2)}
+.att-points b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.02em;color:var(--c4)}
+.att-points span{color:var(--muted);font-size:15px}
+/* document viewer */
+.dbox{width:min(1100px,100%);height:calc(100svh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.dbar{display:flex;align-items:center;gap:16px;padding:14px 70px 14px 22px;border-bottom:1px solid var(--line)}
+.dbar b{font-family:var(--display);font-size:18px;letter-spacing:-.02em;flex:1;min-width:0}
+.dbar a{font-weight:700;font-size:14px;color:var(--accent2);white-space:nowrap}
+.dbox iframe{flex:1;width:100%;border:0;background:#525659}
 /* reveals */
 .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -486,6 +508,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
     <li><a href="#pillars">What we do</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#results">Results</a></li>
+    <li><a href="#att">ATT</a></li>
     <li><a href="#ideas">Ideas</a></li>
     <li><a href="#life">Life</a></li>
     <li><a href="#offices">Offices</a></li>
@@ -496,7 +519,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 </nav>
 <div class="mnav" id="mnav">
   <button id="mclose" aria-label="Close menu">✕</button>
-  <a href="#pillars">What we do</a><a href="#work">Work</a><a href="#results">Results</a><a href="#ideas">Ideas</a><a href="#life">Life</a><a href="#offices">Offices</a><a href="#careers">Careers</a><a href="#" data-enquire style="color:var(--accent)">Let's talk →</a>
+  <a href="#pillars">What we do</a><a href="#work">Work</a><a href="#results">Results</a><a href="#att">ATT</a><a href="#ideas">Ideas</a><a href="#life">Life</a><a href="#offices">Offices</a><a href="#careers">Careers</a><a href="#" data-enquire style="color:var(--accent)">Let's talk →</a>
 </div>
 
 <header class="hero" id="top">
@@ -643,34 +666,44 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 <section id="results" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="sec-num">03 — RESULTS</span><h2>Numbers you <em class="s">can check.</em></h2></div>
-      <p>Performance marketing, SEO and websites by AT BUZZ and Atraski Tech. Each portfolio shows the real dashboards behind the numbers.</p>
+      <div><span class="sec-num">03 — AT BUZZ RESULTS</span><h2>Numbers you <em class="s">can check.</em></h2></div>
+      <p>Performance marketing and SEO by AT BUZZ, with the real dashboards behind every number. Tap a portfolio to read it right here.</p>
     </div>
-    <div class="results">
-      <a class="res rv" style="--c:var(--c1)" href="assets/pdf/atbuzz-performance-results.pdf" target="_blank" rel="noopener">
-        <span class="k">Performance marketing · Meta Ads</span>
+    <div class="results two">
+      <a class="res rv" style="--c:var(--c1)" href="assets/pdf/atbuzz-performance-results.pdf" target="_blank" rel="noopener" data-doc="assets/pdf/atbuzz-performance-results.pdf" data-title="AT BUZZ · Performance marketing results">
+        <span class="k">AT BUZZ · Performance marketing</span>
         <h3>Results you can check, row by row.</h3>
         <div class="big">4.91x<small>best campaign ROAS, festive gift hampers for a bakery brand</small></div>
         <ul><li><b>+362%</b><span>sales in five weeks for a D2C brand, 463 purchases</span></li><li><b>0.66x → 2.04x</b><span>ROAS turnaround in 90 days for a D2C food brand</span></li><li><b>3.53x</b><span>ROAS on a D2C sales campaign</span></li></ul>
         <span class="who">Five brands · Meta Ads Manager and store analytics</span>
-        <span class="go">View performance portfolio (PDF) <span class="ext">↗</span></span>
+        <span class="go">View performance portfolio <span class="ext">↗</span></span>
       </a>
-      <a class="res rv" style="--c:var(--c2);transition-delay:.06s" href="assets/pdf/atbuzz-seo-portfolio.pdf" target="_blank" rel="noopener">
-        <span class="k">SEO · GEO · Content</span>
+      <a class="res rv" style="--c:var(--c2);transition-delay:.06s" href="assets/pdf/atbuzz-seo-portfolio.pdf" target="_blank" rel="noopener" data-doc="assets/pdf/atbuzz-seo-portfolio.pdf" data-title="AT BUZZ · SEO portfolio">
+        <span class="k">AT BUZZ · SEO · GEO · Content</span>
         <h3>Search results that compound.</h3>
         <div class="big">+107%<small>organic clicks across four brands in six months (5.2K to 10.9K)</small></div>
         <ul><li><b>1.01M</b><span>search impressions, up 74%</span></li><li><b>₹7.28 L</b><span>organic sales tracked across two brands</span></li><li><b>+2,782%</b><span>organic clicks for Chamria Pachak</span></li></ul>
         <span class="who">Defence Bakery · Chamria Pachak · Bolin World · KBM Foods</span>
-        <span class="go">View SEO portfolio (PDF) <span class="ext">↗</span></span>
+        <span class="go">View SEO portfolio <span class="ext">↗</span></span>
       </a>
-      <a class="res rv" style="--c:var(--c4);transition-delay:.12s" href="https://portfolio-atraski.netlify.app/" target="_blank" rel="noopener">
-        <span class="k">Websites · Shopify · Marketplace</span>
-        <h3>Stores and web apps built to scale.</h3>
-        <div class="big">10+<small>brand websites and Shopify stores built by Atraski Tech</small></div>
-        <ul><li><b>Custom</b><span>web applications in React and Next.js</span></li><li><b>Shopify</b><span>storefronts built for conversion and speed</span></li><li><b>Marketplace</b><span>catalogues and commerce set-up</span></li></ul>
-        <span class="who">The Jungle Harvest · Vit&amp;Chic · Alltogether · Evina · Le Signor · Bolin</span>
-        <span class="go">View web portfolio <span class="ext">↗</span></span>
-      </a>
+    </div>
+  </div>
+</section>
+
+<section id="att" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="sec-num" style="color:var(--c4)">04 — ATT · ATRASKI TECHNOLOGY TRANSFORMATIONS</span><h2>Websites and stores, <em class="s" style="color:var(--c4)">built to scale.</em></h2></div>
+      <p>Our technology arm builds custom web apps, Shopify stores and marketplace set-ups for brands like The Jungle Harvest, Vit&amp;Chic, Alltogether, Evina, Le Signor and Bolin. Browse the live portfolio below.</p>
+    </div>
+    <div class="browser rv">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">portfolio-atraski.netlify.app</span><a href="https://portfolio-atraski.netlify.app/" target="_blank" rel="noopener">Open full site ↗</a></div>
+      <iframe src="https://portfolio-atraski.netlify.app/" title="ATT web portfolio" loading="lazy"></iframe>
+    </div>
+    <div class="att-points rv">
+      <div><b>Custom web apps</b><span>Built from the ground up in React and Next.js.</span></div>
+      <div><b>Shopify stores</b><span>Storefronts built for conversion and speed, including headless builds.</span></div>
+      <div><b>Marketplace</b><span>Catalogues and commerce set-up across marketplaces.</span></div>
     </div>
   </div>
 </section>
@@ -678,7 +711,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 <section id="ideas" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="sec-num">04 — IDEAS</span><h2>How we <em class="s">think.</em></h2></div>
+      <div><span class="sec-num">05 — IDEAS</span><h2>How we <em class="s">think.</em></h2></div>
       <p>Takes on marketing from the AT BUZZ team, posted every week. Tap one to read it on Instagram.</p>
     </div>
     <div class="ig-grid ideas">
@@ -694,7 +727,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="sec-num">05 — ON STAGE &amp; NEWS</span><h2>Out <em class="s">in the room.</em></h2></div><p>Talks, workshops and new partnerships.</p></div>
+    <div class="sec-head rv"><div><span class="sec-num">06 — ON STAGE &amp; NEWS</span><h2>Out <em class="s">in the room.</em></h2></div><p>Talks, workshops and new partnerships.</p></div>
     <article class="story rv">
       <div class="img"><img src="assets/story.jpg" alt="Press coverage of the Baidyanath and Atraski partnership" loading="lazy"></div>
       <div>
@@ -714,7 +747,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 <section id="life" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="sec-num">06 — LIFE AT ATRASKI</span><h2>The people <em class="s">behind it.</em></h2></div>
+      <div><span class="sec-num">07 — LIFE AT ATRASKI</span><h2>The people <em class="s">behind it.</em></h2></div>
       <p>Festivals, team days and the everyday in our Delhi and Kolkata offices.</p>
     </div>
     <div class="ig-grid life">
@@ -733,7 +766,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
 <section id="offices" style="padding-top:0">
   <div class="wrap cities">
     <div class="rv">
-      <span class="sec-num">07 — OFFICES</span><h2 style="font-size:var(--fs-h2);margin-bottom:28px">Four cities, <em class="s">one team.</em></h2>
+      <span class="sec-num">08 — OFFICES</span><h2 style="font-size:var(--fs-h2);margin-bottom:28px">Four cities, <em class="s">one team.</em></h2>
       <ul class="city-list">
         <li><strong>Delhi</strong><em>AT BUZZ · Studios</em></li>
         <li><strong>Kolkata</strong><em>AT BUZZ · Events</em></li>
@@ -753,7 +786,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   <div class="wrap"><div class="team rv"><img src="assets/office-wall.jpg" width="1400" height="460" alt="The Build Something wall and workspace at the Atraski office" loading="lazy"><div class="badge"><b>Build something.</b>Where the work happens, across our offices.</div></div></div>
   <div class="wrap careers">
     <div class="rv">
-      <span class="sec-num">08 — CAREERS</span>
+      <span class="sec-num">09 — CAREERS</span>
       <h2>AT BUZZ is <em class="s">expanding.</em></h2>
       <div class="culture">
         <div><b>Passion for storytelling</b><span>Through visuals, motion or social — show us the work you are proud of.</span></div>
@@ -797,8 +830,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       <div><a href="#top" class="logo"><img src="assets/logo-atraski.png" alt="Atraski — Inspiring India"></a>
         <p>Atraski — Inspiring India. Social media and performance marketing, shoots and films, corporate events and fashion talent, through AT BUZZ, Atraski Studios, Atraski Events and Atraski Fashion.</p></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:communications@atraski.com">communications@atraski.com</a></li><li><a href="mailto:business@atraski.com">business@atraski.com</a></li></ul></div>
-      <div><h4>Our brands</h4><ul><li><a href="https://atbuzz.in/" target="_blank" rel="noopener">AT BUZZ ↗</a></li><li><a href="https://atraskievents.in/" target="_blank" rel="noopener">ATRASKI EVENTS ↗</a></li><li><a href="https://atraskifashion.in/" target="_blank" rel="noopener">ATRASKI FASHION ↗</a></li><li><a href="https://www.instagram.com/atraskistudios/" target="_blank" rel="noopener">ATRASKI STUDIOS ↗</a></li></ul></div>
-      <div><h4>Portfolios</h4><ul><li><a href="assets/pdf/atbuzz-performance-results.pdf" target="_blank" rel="noopener">Performance results ↗</a></li><li><a href="assets/pdf/atbuzz-seo-portfolio.pdf" target="_blank" rel="noopener">SEO portfolio ↗</a></li><li><a href="https://portfolio-atraski.netlify.app/" target="_blank" rel="noopener">Web portfolio ↗</a></li></ul></div>
+      <div><h4>Our brands</h4><ul><li><a href="https://atbuzz.in/" target="_blank" rel="noopener">AT BUZZ ↗</a></li><li><a href="https://atraskievents.in/" target="_blank" rel="noopener">ATRASKI EVENTS ↗</a></li><li><a href="https://atraskifashion.in/" target="_blank" rel="noopener">ATRASKI FASHION ↗</a></li><li><a href="https://www.instagram.com/atraskistudios/" target="_blank" rel="noopener">ATRASKI STUDIOS ↗</a></li><li><a href="https://portfolio-atraski.netlify.app/" target="_blank" rel="noopener">ATT ↗</a></li></ul></div>
+      <div><h4>Portfolios</h4><ul><li><a href="assets/pdf/atbuzz-performance-results.pdf" target="_blank" rel="noopener" data-doc="assets/pdf/atbuzz-performance-results.pdf" data-title="AT BUZZ · Performance marketing results">AT BUZZ performance</a></li><li><a href="assets/pdf/atbuzz-seo-portfolio.pdf" target="_blank" rel="noopener" data-doc="assets/pdf/atbuzz-seo-portfolio.pdf" data-title="AT BUZZ · SEO portfolio">AT BUZZ SEO</a></li><li><a href="#att">ATT web portfolio</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/atraskiinspiringindia/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.instagram.com/atbuzzofficial/" target="_blank" rel="noopener">AT BUZZ on Instagram</a></li><li><a href="https://www.linkedin.com/company/atraskiofficial/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Atraski/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="giant rv"><img src="assets/logo-atraski.png" alt="" loading="lazy"></div>
@@ -844,7 +877,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
         <div class="opts" id="eOpts">
           <label><input type="checkbox" name="svc" value="AT BUZZ — social & performance"><span>Social &amp; Performance</span></label>
           <label><input type="checkbox" name="svc" value="SEO"><span>SEO</span></label>
-          <label><input type="checkbox" name="svc" value="Website & Shopify"><span>Website &amp; Shopify</span></label>
+          <label><input type="checkbox" name="svc" value="ATT — website & Shopify"><span>Website &amp; Shopify (ATT)</span></label>
           <label><input type="checkbox" name="svc" value="Studios — shoots & films"><span>Shoots &amp; Films</span></label>
           <label><input type="checkbox" name="svc" value="Events — corporate events"><span>Events</span></label>
           <label><input type="checkbox" name="svc" value="Fashion — models & shows"><span>Models &amp; Shows</span></label>
@@ -855,6 +888,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="note">Nothing is sent until you hit send in your email app.</span><button class="btn fill" type="submit">Open email <span class="arr">→</span></button></div>
     </form>
   </div>
+</div>
+
+<!-- Document viewer -->
+<div class="modal" id="dModal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="scrim" data-close></div>
+  <div class="box dbox"><button class="x" data-close aria-label="Close">✕</button><div class="dbar"><b id="dTitle"></b><a id="dOpen" href="#" target="_blank" rel="noopener">Open in new tab ↗</a></div><iframe id="dFrame" title="Portfolio"></iframe></div>
 </div>
 
 <!-- Lightbox -->
@@ -929,8 +968,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   const P=[
     {c:'var(--c1)',tag:'AT BUZZ',t:'Social &amp; <em class="s">Performance</em>',img:'assets/ig/bz-light.jpg',svc:'AT BUZZ — social & performance',
      m:'Our marketing vertical, blending creativity into strategy: social media, performance marketing and influencer campaigns.',
-     l:[['@atbuzzofficial','https://www.instagram.com/atbuzzofficial/'],['atbuzz.in','https://atbuzz.in/'],['Performance results','assets/pdf/atbuzz-performance-results.pdf'],['SEO portfolio','assets/pdf/atbuzz-seo-portfolio.pdf'],['Web portfolio','https://portfolio-atraski.netlify.app/']],
-     s:['Social media management','Performance marketing','SEO & GEO','Websites & Shopify','Influencer campaigns','Reels']},
+     l:[['@atbuzzofficial','https://www.instagram.com/atbuzzofficial/'],['atbuzz.in','https://atbuzz.in/'],['Performance results','assets/pdf/atbuzz-performance-results.pdf'],['SEO portfolio','assets/pdf/atbuzz-seo-portfolio.pdf']],
+     s:['Social media management','Performance marketing','SEO & GEO','Influencer campaigns','Content calendars','Reels']},
     {c:'var(--c2)',tag:'STUDIOS',t:'Shoots &amp; <em class="s">Films</em>',img:'assets/ig/st-beauty-trio.jpg',svc:'Studios — shoots & films',
      m:'Our in-house production team for product, model and campaign shoots, reels and brand films.',
      l:[['@atraskistudios','https://www.instagram.com/atraskistudios/']],
@@ -978,6 +1017,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   $$('.rv').forEach(el=>io.observe(el));
 
+
+  // portfolio viewer (in-page; phones open the PDF directly)
+  const dM=$('#dModal'), dF=$('#dFrame');
+  $$('[data-doc]').forEach(a=>a.addEventListener('click',e=>{if(innerWidth<700)return;e.preventDefault();
+    $('#dTitle').textContent=a.dataset.title;$('#dOpen').href=a.dataset.doc;dF.src=a.dataset.doc;openM(dM)}));
+  dM.addEventListener('click',e=>{if(e.target.closest('[data-close]'))setTimeout(()=>{if(!dM.classList.contains('open'))dF.src='about:blank'},400)});
 
   // lightbox
   const lM=$('#lModal'), gb=$$('#gallery button'), cb=$$('#cases .case'); let li=0, set=gb;
